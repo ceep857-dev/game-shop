@@ -1,0 +1,206 @@
+:root {
+  --bg: #eef2fb;
+  --bg2: #f7f9ff;
+  --card: #ffffff;
+  --text: #121826;
+  --muted: #7a8499;
+  --line: #e3e8f4;
+  --primary: #2f6bff;
+  --primary2: #1f4fd8;
+  --soft: #e7eeff;
+  --shadow: 0 6px 18px rgba(40, 70, 140, .10), 0 1px 2px rgba(40, 70, 140, .06);
+  --snow: #ffffff;
+  --radius: 18px;
+}
+[data-theme="dark"] {
+  --bg: #0d1220;
+  --bg2: #111829;
+  --card: #182035;
+  --text: #eef2ff;
+  --muted: #8b95ad;
+  --line: #26304a;
+  --primary: #4b82ff;
+  --primary2: #2f63e6;
+  --soft: #22305a;
+  --shadow: 0 6px 18px rgba(0, 0, 0, .35);
+  --snow: #e6edf9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { background: var(--bg); }
+body {
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--bg2), var(--bg) 320px);
+  transition: background .3s, color .3s;
+}
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+
+.app { max-width: 480px; margin: 0 auto; padding: 14px 14px 110px; position: relative; z-index: 1; }
+
+/* ---------- Qor qopqog'i (elementlar ustida) ---------- */
+.snow { position: relative; }
+.snow::before {
+  content: "";
+  position: absolute;
+  left: 8px; right: 8px; top: -4px;
+  height: 13px;
+  background:
+    linear-gradient(var(--snow), var(--snow)) top / 100% 5px no-repeat,
+    radial-gradient(ellipse 7px 7px at 50% 0, var(--snow) 98%, transparent) 0 0 / 23px 12px repeat-x,
+    radial-gradient(ellipse 4px 9px at 50% 0, var(--snow) 98%, transparent) 11px 0 / 37px 13px repeat-x;
+  border-radius: 10px 10px 0 0;
+  filter: drop-shadow(0 1px 1px rgba(110, 140, 200, .25));
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ---------- Sarlavha ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 16px; }
+.user { display: flex; align-items: center; gap: 10px; }
+.avatar {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: linear-gradient(135deg, #5b8cff, #2f5fe0);
+  color: #fff; font-weight: 800; font-size: 20px;
+  display: grid; place-items: center; position: relative;
+  box-shadow: 0 4px 12px rgba(47, 107, 255, .35);
+}
+.avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.hat { position: absolute; width: 34px; top: -16px; right: -12px; transform: rotate(18deg); }
+.hello { color: var(--muted); font-weight: 700; font-size: 14px; }
+.flake { color: #4b9bff; }
+.name { font-weight: 900; font-size: 19px; letter-spacing: -.2px; }
+.top-actions { display: flex; gap: 10px; align-items: center; }
+.pill, .round {
+  background: var(--card); box-shadow: var(--shadow);
+  border: 1.5px solid var(--line);
+}
+.pill { height: 44px; padding: 0 16px 0 8px; border-radius: 22px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.pill-ico { width: 30px; height: 30px; border-radius: 50%; background: var(--primary); display: grid; place-items: center; font-size: 14px; position: relative; }
+.dot { position: absolute; top: -1px; right: -1px; width: 9px; height: 9px; border-radius: 50%; background: #ffb020; border: 2px solid var(--card); }
+.round { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
+
+/* ---------- Kartalar ---------- */
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1.5px solid var(--line); }
+.balance { display: flex; align-items: center; justify-content: space-between; padding: 18px 16px; margin-bottom: 14px; }
+.bal-left { display: flex; align-items: center; gap: 12px; }
+.bal-ico { width: 52px; height: 52px; border-radius: 14px; background: var(--soft); color: var(--primary); display: grid; place-items: center; }
+.bal-sum { font-size: 18px; color: var(--muted); font-weight: 700; }
+.bal-sum b { font-size: 24px; color: var(--text); font-weight: 900; }
+.btn-primary {
+  background: linear-gradient(180deg, var(--primary), var(--primary2));
+  color: #fff; font-weight: 800; font-size: 16px;
+  padding: 13px 20px; border-radius: 14px;
+  box-shadow: 0 6px 14px rgba(47, 107, 255, .35);
+  display: flex; align-items: center; gap: 6px;
+  transition: transform .15s;
+}
+.btn-primary:active, .tile:active, .game:active, .round:active, .pill:active { transform: scale(.96); }
+
+.quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 8px; }
+.tile {
+  background: var(--card); border: 1.5px solid var(--line); box-shadow: var(--shadow);
+  border-radius: 16px; padding: 16px 6px 12px; font-weight: 800; font-size: 14px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  transition: transform .15s;
+}
+.tile-ico { font-size: 22px; line-height: 1; }
+
+/* ---------- Gulchambar ---------- */
+.garland { position: relative; height: 40px; margin: 6px -14px -14px; z-index: 3; pointer-events: none; }
+.garland svg.wire { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bulb {
+  position: absolute; width: 10px; height: 15px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  transform: translateX(-50%);
+  animation: twinkle 1.6s ease-in-out infinite;
+}
+.bulb::before { content: ""; position: absolute; top: -4px; left: 2px; width: 6px; height: 5px; background: #4a5568; border-radius: 2px; }
+@keyframes twinkle { 0%, 100% { opacity: 1; filter: brightness(1.15); } 50% { opacity: .45; filter: brightness(.8); } }
+
+/* ---------- Banner ---------- */
+.banner-wrap { position: relative; border-radius: 22px; overflow: hidden; box-shadow: 0 10px 24px rgba(20, 30, 70, .25); margin-bottom: 18px; }
+.banner-track { display: flex; transition: transform .5s cubic-bezier(.4, .1, .2, 1); }
+.banner {
+  min-width: 100%; height: 280px; position: relative; overflow: hidden; color: #fff;
+  padding: 58px 20px 20px;
+}
+.banner h2 { font-size: 34px; line-height: 1.02; font-weight: 900; letter-spacing: .5px; position: relative; z-index: 2; text-transform: uppercase; }
+.banner p { margin-top: 10px; font-size: 15px; opacity: .85; max-width: 60%; position: relative; z-index: 2; }
+.banner-bottom { position: absolute; left: 20px; right: 20px; bottom: 26px; display: flex; align-items: center; justify-content: space-between; z-index: 2; gap: 8px; }
+.banner-btn {
+  padding: 10px 14px; border-radius: 12px; font-weight: 800; font-size: 13px; color: #fff;
+  background: linear-gradient(90deg, #6d5dfc, #b05cff); box-shadow: 0 4px 14px rgba(140, 90, 255, .5);
+  border: 1px solid rgba(255,255,255,.35); white-space: nowrap;
+}
+.countdown { display: flex; gap: 5px; }
+.cd { background: rgba(0, 0, 0, .55); border: 1px solid rgba(255,255,255,.15); border-radius: 8px; width: 38px; padding: 4px 0 3px; text-align: center; }
+.cd b { display: block; font-size: 17px; font-weight: 900; line-height: 1.1; }
+.cd b.gold { color: #ffcc33; }
+.cd span { font-size: 8px; opacity: .7; text-transform: uppercase; letter-spacing: .5px; }
+.banner-art { position: absolute; right: -18px; top: 34px; width: 52%; height: 62%; z-index: 1; }
+.banner-stars i { position: absolute; color: #fff; opacity: .8; animation: sparkle 2.4s ease-in-out infinite; }
+@keyframes sparkle { 0%, 100% { opacity: .2; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.1); } }
+.banner-snowbtn { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.18); backdrop-filter: blur(4px); display: grid; place-items: center; z-index: 3; font-size: 18px; color: #fff; }
+.hills { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; z-index: 1; }
+.banner-dots { position: absolute; bottom: 10px; right: 16px; display: flex; gap: 5px; z-index: 4; background: rgba(0,0,0,.25); padding: 4px 6px; border-radius: 10px; }
+.banner-dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.5); transition: width .3s; }
+.banner-dots i.on { width: 18px; background: #fff; }
+
+/* ---------- Tablar ---------- */
+.tabs-row { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; }
+.tabs {
+  flex: 1; display: grid; grid-template-columns: 1fr 1fr; position: relative;
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; height: 44px; box-shadow: var(--shadow);
+  padding: 4px;
+}
+.tab { position: relative; z-index: 1; font-weight: 800; color: var(--muted); transition: color .25s; }
+.tab.active { color: var(--primary); }
+.tab-indicator { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 18px; background: var(--soft); transition: transform .3s; }
+.tabs.second .tab-indicator { transform: translateX(100%); }
+
+/* ---------- O'yinlar ---------- */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.game { text-align: left; transition: transform .15s; }
+.game-img {
+  aspect-ratio: 3 / 4; border-radius: 16px; position: relative; overflow: hidden;
+  box-shadow: var(--shadow); display: grid; place-items: center;
+}
+.game-img img { width: 100%; height: 100%; object-fit: cover; }
+.game-img .emoji { font-size: 46px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.35)); }
+.game-img .cur { position: absolute; left: 8px; bottom: 8px; font-size: 11px; font-weight: 800; color: #fff; background: rgba(0,0,0,.35); padding: 3px 8px; border-radius: 8px; backdrop-filter: blur(4px); }
+.badge { position: absolute; top: 8px; right: 8px; min-width: 24px; height: 24px; border-radius: 12px; background: var(--primary); color: #fff; font-size: 12px; font-weight: 900; display: grid; place-items: center; border: 2px solid #fff; z-index: 3; }
+.game-name { font-weight: 800; font-size: 13px; margin: 7px 2px 0; line-height: 1.2; }
+.game-sub { font-size: 11px; color: var(--muted); margin: 1px 2px 0; font-weight: 700; }
+.empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 30px 0; font-weight: 700; }
+
+/* ---------- Pastki menyu ---------- */
+.bottom-nav {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 10px;
+  width: calc(100% - 20px); max-width: 460px; z-index: 10;
+  background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(12px);
+  border: 1.5px solid var(--line); border-radius: 26px; box-shadow: 0 10px 30px rgba(30, 50, 110, .18);
+  display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px;
+}
+.nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; border-radius: 18px; font-size: 12px; font-weight: 800; color: var(--text); }
+.nav-item svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.nav-item.active { background: var(--soft); color: var(--primary); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--primary) 25%, transparent); }
+
+/* ---------- Qor yog'ishi ---------- */
+#snow { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+#snow i {
+  position: absolute; top: -20px; color: #9fc2ff; opacity: .7; font-style: normal;
+  animation: fall linear infinite;
+}
+[data-theme="dark"] #snow i { color: #cfe0ff; }
+@keyframes fall {
+  to { transform: translate(var(--dx, 20px), 105vh) rotate(360deg); }
+}
+
+@media (max-width: 370px) {
+  .banner h2 { font-size: 28px; }
+  .pill { padding-right: 12px; }
+  .name { font-size: 17px; }
+}
