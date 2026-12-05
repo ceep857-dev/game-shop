@@ -8,38 +8,62 @@ const haptic = (type = "light") => tg?.HapticFeedback?.impactOccurred?.(type);
 const PRODUCTS = {
   games: [
     { id: 1, name: "PUBG Mobile", cur: "UC", from: 13000, packs: 4, emoji: "🪖", img: "img/pubg.png", bg: "linear-gradient(150deg,#ffcf7a,#e0812a 55%,#6b3210)" },
-    { id: 2, name: "Free Fire", cur: "Olmos", from: 13000, packs: 4, emoji: "🔥", bg: "linear-gradient(150deg,#ff9a6b,#e5374a 55%,#5b0f2a)" },
-    { id: 3, name: "Mobile Legends", cur: "Olmos", from: 20000, packs: 4, emoji: "⚔️", bg: "linear-gradient(150deg,#8fd3ff,#4a6cf7 55%,#231d6b)" },
+    { id: 2, name: "Free Fire", cur: "Olmos", curKey: "diamonds", from: 13000, packs: 4, emoji: "🔥", bg: "linear-gradient(150deg,#ff9a6b,#e5374a 55%,#5b0f2a)" },
+    { id: 3, name: "Mobile Legends", cur: "Olmos", curKey: "diamonds", from: 20000, packs: 4, emoji: "⚔️", bg: "linear-gradient(150deg,#8fd3ff,#4a6cf7 55%,#231d6b)" },
     { id: 4, name: "Clash of Clans", cur: "Gems", from: 15000, packs: 5, emoji: "🏰", bg: "linear-gradient(150deg,#b5f07a,#38b26a 55%,#11452f)" },
     { id: 5, name: "Brawl Stars", cur: "Gems", from: 15000, packs: 5, emoji: "⭐", bg: "linear-gradient(150deg,#ffe98a,#ffaa3b 55%,#8a3a00)" },
     { id: 6, name: "Standoff 2", cur: "Gold", from: 12000, packs: 4, emoji: "🎯", bg: "linear-gradient(150deg,#cfd8e3,#5f7488 55%,#1a2530)" },
   ],
   services: [
-    { id: 101, name: "Telegram Premium", cur: "1–12 oy", from: 55000, packs: 3, emoji: "💎", bg: "linear-gradient(150deg,#c7b2ff,#7c3aed 55%,#2a0f63)" },
+    { id: 101, name: "Telegram Premium", cur: "1–12 oy", curKey: "months", from: 55000, packs: 3, emoji: "💎", bg: "linear-gradient(150deg,#c7b2ff,#7c3aed 55%,#2a0f63)" },
     { id: 102, name: "Telegram Stars", cur: "Stars", from: 9000, packs: 6, emoji: "🌟", bg: "linear-gradient(150deg,#fff0a8,#f5a70b 55%,#7a3b0c)" },
-    { id: 103, name: "Steam", cur: "Hamyon", from: 30000, packs: 4, emoji: "🎮", bg: "linear-gradient(150deg,#8ec5ff,#1e4bb8 55%,#0a1638)" },
+    { id: 103, name: "Steam", cur: "Hamyon", curKey: "steamw", from: 30000, packs: 4, emoji: "🎮", bg: "linear-gradient(150deg,#8ec5ff,#1e4bb8 55%,#0a1638)" },
   ],
 };
 
 const SLIDES = [
-  { tag: "❄️ Qishki aksiya", title: "Yangi yil<br>chegirmalari", text: "Barcha paketlarga −10% gacha", btn: "Ko'rish", art: "flake",
+  // qiymat i18n.js dagi kalit bo'lsa tarjima qilinadi, bo'lmasa o'zicha yoziladi
+  { tag: "s1t", title: "s1h", text: "s1p", btn: "s1b", art: "flake",
     bg: "radial-gradient(120% 120% at 85% 20%,#7a5cff 0%,#3a2a9a 40%,#101446 100%)" },
-  { tag: "💎 Premium", title: "Telegram<br>Premium", text: "Do'stingizga sovg'a qiling", btn: "Sovg'a qilish", art: "gift",
+  { tag: "💎 Premium", title: "Telegram<br>Premium", text: "s2p", btn: "s2b", art: "gift",
     bg: "radial-gradient(120% 120% at 85% 20%,#2fd6c0 0%,#1a6f9a 45%,#0b2244 100%)" },
-  { tag: "⚡ 2–3 daqiqa", title: "UC va olmos<br>tezkor", text: "To'lovdan so'ng darhol hisobingizda", btn: "Sotib olish", art: "gem",
+  { tag: "s3t", title: "s3h", text: "s3p", btn: "s3b", art: "gem",
     bg: "radial-gradient(120% 120% at 85% 20%,#ff6fb5 0%,#a0307e 45%,#2b0f3f 100%)" },
 ];
 
 const fmt = (n) => n.toLocaleString("ru-RU").replace(/,/g, " ");
 
+// ================== Til ==================
+// Tartib: botdan kelgan ?lang= → oldin tanlangan → Telegram tili → o'zbekcha
+const CODES = LANGS.map((l) => l[0]);
+const urlLang = new URLSearchParams(location.search).get("lang");
+const tgLang = (tg?.initDataUnsafe?.user?.language_code || "").slice(0, 2);
+let LANG = [urlLang, localStorage.getItem("lang"), tgLang].find((c) => CODES.includes(c)) || "uz";
+const T = (key) => tr(LANG, key);
+const txt = (v) => (v in I18N.uz ? T(v) : v); // kalit bo'lsa tarjima, bo'lmasa o'zi
+
+function applyLang(code) {
+  LANG = code;
+  localStorage.setItem("lang", code);
+  const html = document.documentElement;
+  html.lang = code;
+  html.dir = RTL.includes(code) ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.innerHTML = T(el.dataset.i18n)));
+  const h = new Date().getHours();
+  document.querySelector(".hello").textContent = T(h < 5 ? "gn" : h < 12 ? "gm" : h < 18 ? "gd" : "ge") + " ❄️";
+  const l = LANGS.find((x) => x[0] === code);
+  document.getElementById("langFlag").textContent = l[1];
+  document.getElementById("langCode").textContent = code.toUpperCase();
+  if (typeof renderSlides === "function") { renderSlides(); render(currentTab); renderLangGrid(); }
+}
+
 // ================== Foydalanuvchi ==================
 (function user() {
-  const h = new Date().getHours();
-  const greet = h < 5 ? "Xayrli tun" : h < 12 ? "Xayrli tong" : h < 18 ? "Xayrli kun" : "Xayrli kech";
-  document.querySelector(".hello").textContent = greet + " ❄️";
   const u = tg?.initDataUnsafe?.user;
   if (!u) return;
-  document.getElementById("userName").textContent = [u.first_name, u.last_name].filter(Boolean).join(" ");
+  const nameEl = document.getElementById("userName");
+  nameEl.removeAttribute("data-i18n");
+  nameEl.textContent = [u.first_name, u.last_name].filter(Boolean).join(" ");
   const letter = document.getElementById("avatarLetter");
   letter.textContent = (u.first_name || "M")[0].toUpperCase();
   if (u.photo_url) {
@@ -151,24 +175,29 @@ const FROST = `<svg class="slide-frost" viewBox="0 0 400 46" preserveAspectRatio
 
 const slidesEl = document.getElementById("slides");
 const dotsEl = document.getElementById("dots");
-slidesEl.innerHTML = SLIDES.map((s) => `
+let cur = 0;
+function renderSlides() {
+  slidesEl.innerHTML = SLIDES.map((s) => `
   <article class="slide" style="background:${s.bg}">
     ${ART[s.art]}${FROST}
-    <span class="slide-tag">${s.tag}</span>
-    <h2>${s.title}</h2>
-    <p>${s.text}</p>
+    <span class="slide-tag">${txt(s.tag)}</span>
+    <h2>${txt(s.title)}</h2>
+    <p>${txt(s.text)}</p>
     <div class="slide-foot">
-      <button class="slide-btn">${s.btn} →</button>
+      <button class="slide-btn">${txt(s.btn)} ${document.documentElement.dir === "rtl" ? "←" : "→"}</button>
       <div class="timer">
-        <div class="t-box"><b data-t="d">00</b><small>kun</small></div>
-        <div class="t-box"><b data-t="h">00</b><small>soat</small></div>
-        <div class="t-box"><b data-t="m">00</b><small>daq</small></div>
+        <div class="t-box"><b data-t="d">00</b><small>${T("d")}</small></div>
+        <div class="t-box"><b data-t="h">00</b><small>${T("h")}</small></div>
+        <div class="t-box"><b data-t="m">00</b><small>${T("m")}</small></div>
       </div>
     </div>
   </article>`).join("");
-dotsEl.innerHTML = SLIDES.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("");
+  dotsEl.innerHTML = SLIDES.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("");
+  cur = 0;
+  slidesEl.scrollLeft = 0;
+  if (typeof tick === "function") tick();
+}
 
-let cur = 0;
 slidesEl.addEventListener("scroll", () => {
   const i = Math.round(slidesEl.scrollLeft / (slidesEl.clientWidth + 12));
   if (i !== cur) { cur = i; [...dotsEl.children].forEach((d, k) => d.classList.toggle("on", k === i)); }
@@ -192,20 +221,21 @@ setInterval(tick, 15000);
 
 // ================== Tablar va kartalar ==================
 const grid = document.getElementById("grid");
+let currentTab = "games";
 function render(tab) {
+  currentTab = tab;
   const list = PRODUCTS[tab];
   grid.innerHTML = list.length ? list.map((p, i) => `
     <button class="card" data-id="${p.id}" style="animation-delay:${i * 60}ms">
       <div class="card-art${p.img ? " has-img" : ""}" style="background:${p.bg}">
-        <span class="badge">${p.cur}</span>
+        <span class="badge">${p.curKey ? T(p.curKey) : p.cur}</span>
         ${p.img ? `<img src="${p.img}" alt="${p.name}">` : `<span class="emoji">${p.emoji}</span>`}
       </div>
       <div class="card-body">
         <div class="card-name">${p.name}</div>
       </div>
-    </button>`).join("") : `<div class="empty">Hozircha mahsulot yo'q</div>`;
+    </button>`).join("") : `<div class="empty">${T("empty")}</div>`;
 }
-render("games");
 
 const seg = document.getElementById("seg");
 seg.querySelectorAll(".seg-btn").forEach((b) => {
@@ -233,3 +263,30 @@ dock.querySelectorAll(".dock-item").forEach((b, i) => {
     glow.style.transform = `translateX(${i * 100}%)`;
   };
 });
+
+// ================== Til tanlash oynasi ==================
+const langGrid = document.getElementById("langGrid");
+function renderLangGrid() {
+  langGrid.innerHTML = LANGS.map(([code, flag, name]) =>
+    `<button class="lang-opt${code === LANG ? " on" : ""}" data-code="${code}"><span>${flag}</span><span>${name}</span></button>`).join("");
+}
+const openSheet = () => { haptic(); renderLangGrid(); document.body.classList.add("sheet-open"); };
+const closeSheet = () => document.body.classList.remove("sheet-open");
+document.getElementById("btnLang").onclick = openSheet;
+document.getElementById("sheetBg").onclick = closeSheet;
+langGrid.addEventListener("click", (e) => {
+  const b = e.target.closest(".lang-opt");
+  if (!b) return;
+  tg?.HapticFeedback?.selectionChanged?.();
+  applyLang(b.dataset.code);
+  setTimeout(closeSheet, 180);
+});
+// pastga surib yopish
+(function swipeClose() {
+  const sheet = document.getElementById("langSheet");
+  let y0 = null;
+  sheet.addEventListener("touchstart", (e) => { if (sheet.scrollTop <= 0) y0 = e.touches[0].clientY; }, { passive: true });
+  sheet.addEventListener("touchend", (e) => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 70) closeSheet(); y0 = null; });
+})();
+
+applyLang(LANG);

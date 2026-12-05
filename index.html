@@ -33,10 +33,14 @@
         </div>
         <div class="user-text">
           <div class="hello">Xayrli kech ❄️</div>
-          <div class="name" id="userName">Mehmon</div>
+          <div class="name" id="userName" data-i18n="guest">Mehmon</div>
         </div>
       </div>
       <div class="top-actions">
+        <button class="lang-btn glass" id="btnLang" aria-label="Til">
+          <span class="lang-flag" id="langFlag">🇺🇿</span><b id="langCode">UZ</b>
+          <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg>
+        </button>
         <button class="icon-btn glass" id="btnReviews" aria-label="Fikrlar">
           <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
           <i class="ping"></i>
@@ -57,27 +61,27 @@
         </g>
       </svg>
       <div class="ice-head">
-        <span class="chip">💠 XPcoin hamyon</span>
-        <span class="chip chip-hot">❄️ Qishki bonus +5%</span>
+        <span class="chip">💠 <span data-i18n="wallet">XPcoin hamyon</span></span>
+        <span class="chip chip-hot">❄️ <span data-i18n="bonus">Qishki bonus +5%</span></span>
       </div>
-      <div class="ice-label">Balansingiz</div>
-      <div class="ice-sum"><b id="balance">0</b><span>so'm</span></div>
+      <div class="ice-label" data-i18n="bal">Balansingiz</div>
+      <div class="ice-sum"><b id="balance">0</b><span data-i18n="sum">so'm</span></div>
       <div class="ice-actions">
         <button class="btn-aurora" id="btnTopup">
-          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> To'ldirish
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> <span data-i18n="topup">To'ldirish</span>
         </button>
         <button class="btn-ghost" id="btnHistory">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> Tarix
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> <span data-i18n="hist">Tarix</span>
         </button>
       </div>
     </section>
 
     <!-- Tezkor tugmalar -->
     <section class="quick">
-      <button class="q-item"><span class="q-ico g1">🎁</span><span>Sovg'alar</span></button>
-      <button class="q-item"><span class="q-ico g2">📱</span><span>Raqamlar</span></button>
-      <button class="q-item"><span class="q-ico g3">🏷️</span><span>Promokod</span></button>
-      <button class="q-item"><span class="q-ico g4">💬</span><span>Yordam</span></button>
+      <button class="q-item"><span class="q-ico g1">🎁</span><span data-i18n="gifts">Sovg'alar</span></button>
+      <button class="q-item"><span class="q-ico g2">📱</span><span data-i18n="nums">Raqamlar</span></button>
+      <button class="q-item"><span class="q-ico g3">🏷️</span><span data-i18n="promo">Promokod</span></button>
+      <button class="q-item"><span class="q-ico g4">💬</span><span data-i18n="help">Yordam</span></button>
     </section>
 
     <!-- Banner karusel -->
@@ -88,15 +92,15 @@
 
     <!-- Bo'lim sarlavhasi + tablar -->
     <section class="section-head">
-      <h3>Do'kon <span class="spark">✦</span></h3>
+      <h3><span data-i18n="shop">Do'kon</span> <span class="spark">✦</span></h3>
       <button class="icon-btn glass small" id="btnSearch" aria-label="Qidirish">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
       </button>
     </section>
     <div class="seg glass" id="seg">
       <i class="seg-glow"></i>
-      <button class="seg-btn active" data-tab="games">🎮 O'yinlar</button>
-      <button class="seg-btn" data-tab="services">⭐ Xizmatlar</button>
+      <button class="seg-btn active" data-tab="games">🎮 <span data-i18n="games">O'yinlar</span></button>
+      <button class="seg-btn" data-tab="services">⭐ <span data-i18n="services">Xizmatlar</span></button>
     </div>
 
     <section class="grid" id="grid"></section>
@@ -107,22 +111,31 @@
     <i class="dock-glow" id="dockGlow"></i>
     <button class="dock-item active">
       <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>
-      <span>Asosiy</span>
+      <span data-i18n="home">Asosiy</span>
     </button>
     <button class="dock-item">
       <svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="3"/><path d="M3.5 10h17M15.5 14.5h2"/></svg>
-      <span>Balans</span>
+      <span data-i18n="balance">Balans</span>
     </button>
     <button class="dock-item">
       <svg viewBox="0 0 24 24"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6M9 14.5h6M9 7.5h3"/></svg>
-      <span>Tarix</span>
+      <span data-i18n="history">Tarix</span>
     </button>
     <button class="dock-item">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c1.2-3.6 4-5.4 7.2-5.4s6 1.8 7.2 5.4"/></svg>
-      <span>Profil</span>
+      <span data-i18n="profile">Profil</span>
     </button>
   </nav>
 
+  <!-- Til tanlash oynasi -->
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet" id="langSheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <h4 data-i18n="lang">Tilni tanlang</h4>
+    <div class="lang-grid" id="langGrid"></div>
+  </div>
+
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

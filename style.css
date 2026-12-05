@@ -304,3 +304,54 @@ svg { display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------------- Til tugmasi va oynasi ---------------- */
+.user { min-width: 0; flex: 1; }
+.user-text { min-width: 0; }
+.name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.top-actions { gap: 8px; flex-shrink: 0; }
+.top .icon-btn { width: 42px; height: 42px; border-radius: 14px; }
+.lang-btn {
+  height: 42px; padding: 0 8px 0 10px; border-radius: 14px; display: flex; align-items: center; gap: 5px;
+  font-weight: 800; font-size: 13px; transition: transform .2s;
+}
+.lang-btn:active { transform: scale(.95); }
+.lang-flag { font-size: 17px; line-height: 1; }
+.lang-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
+
+.sheet-bg {
+  position: fixed; inset: 0; z-index: 60; background: rgba(2, 5, 18, .55);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.sheet {
+  position: fixed; z-index: 61; left: 50%; bottom: 0; width: 100%; max-width: 480px;
+  transform: translate(-50%, 105%); transition: transform .4s cubic-bezier(.3, 1, .4, 1);
+  max-height: 78vh; overflow-y: auto; padding: 10px 16px calc(20px + env(safe-area-inset-bottom));
+  border-radius: 28px 28px 0 0; border: 1px solid var(--stroke-2); border-bottom: 0;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: 0 -20px 50px -20px rgba(0, 0, 0, .6);
+}
+[data-theme="light"] .sheet { background: rgba(244, 248, 255, .92); }
+body.sheet-open .sheet-bg { opacity: 1; pointer-events: auto; }
+body.sheet-open .sheet { transform: translate(-50%, 0); }
+.sheet-handle { width: 42px; height: 5px; border-radius: 9px; background: var(--stroke-2); margin: 0 auto 14px; }
+[data-theme="light"] .sheet-handle { background: rgba(12, 24, 50, .15); }
+.sheet h4 { font-family: "Unbounded"; font-weight: 700; font-size: 17px; margin-bottom: 14px; text-align: center; }
+.lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lang-opt {
+  display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 16px; text-align: start;
+  background: var(--glass); border: 1px solid var(--stroke); font-weight: 700; font-size: 14px; transition: transform .15s;
+}
+.lang-opt:active { transform: scale(.97); }
+.lang-opt span:first-child { font-size: 20px; line-height: 1; }
+.lang-opt.on { border-color: transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, var(--aurora) border-box; border: 1.5px solid transparent; }
+[data-theme="light"] .lang-opt.on { background: linear-gradient(#fff, #fff) padding-box, var(--aurora) border-box; }
+.lang-opt.on::after { content: "✓"; margin-inline-start: auto; color: var(--mint); font-weight: 900; }
+
+/* O'ngdan chapga yoziladigan tillar (arab, fors) */
+[dir="rtl"] .slide-art { right: auto; left: -6px; transform: translateY(-50%) scaleX(-1); }
+[dir="rtl"] .ice-flake { right: auto; left: -34px; }
+[dir="rtl"] .seg, [dir="rtl"] .dock, [dir="rtl"] .slides { direction: ltr; }
+[dir="rtl"] .slide { direction: rtl; }
