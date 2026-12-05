@@ -3,8 +3,8 @@ const tg = window.Telegram?.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
 const haptic = (type = "light") => tg?.HapticFeedback?.impactOccurred?.(type);
 
-// Ochilish animatsiyasi 2 soniyadan keyin o'chadi
-setTimeout(() => document.getElementById("splash")?.remove(), 2100);
+// Ochilish animatsiyasi 4 soniyadan keyin o'chadi
+setTimeout(() => document.getElementById("splash")?.remove(), 4100);
 
 // ================== Ma'lumotlar (keyin bot bazasidan olinadi) ==================
 // img: o'z rasmingiz bo'lsa "img/pubg.jpg" kabi yo'l yozing — bo'lmasa emoji + gradient
