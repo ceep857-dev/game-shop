@@ -1,228 +1,240 @@
 // ================== Telegram WebApp ==================
 const tg = window.Telegram?.WebApp;
-if (tg) {
-  tg.ready();
-  tg.expand();
-}
+if (tg) { tg.ready(); tg.expand(); }
+const haptic = (type = "light") => tg?.HapticFeedback?.impactOccurred?.(type);
 
-// ================== Ma'lumotlar (keyin bot API'dan olinadi) ==================
-// img: o'z rasmingiz bo'lsa "img/pubg.jpg" kabi yo'l yozing, bo'lmasa emoji + gradient ko'rinadi
+// ================== Ma'lumotlar (keyin bot bazasidan olinadi) ==================
+// img: o'z rasmingiz bo'lsa "img/pubg.jpg" kabi yo'l yozing — bo'lmasa emoji + gradient
 const PRODUCTS = {
   games: [
-    { id: 1, name: "PUBG Mobile", cur: "UC", packs: 3, emoji: "🪖", bg: "linear-gradient(160deg,#f6c26b,#d9822b 55%,#7a3e12)" },
-    { id: 2, name: "Free Fire", cur: "Olmos", packs: 4, emoji: "🔥", bg: "linear-gradient(160deg,#ff8a4c,#e53935 55%,#5b0f1a)" },
-    { id: 3, name: "Mobile Legends", cur: "Olmos", packs: 7, emoji: "⚔️", bg: "linear-gradient(160deg,#7cc8ff,#4a6cf7 55%,#22205e)" },
-    { id: 4, name: "Clash of Clans", cur: "Gems", packs: 5, emoji: "🏰", bg: "linear-gradient(160deg,#9be15d,#3fae5a 55%,#1d4f2b)" },
-    { id: 5, name: "Brawl Stars", cur: "Gems", packs: 5, emoji: "⭐", bg: "linear-gradient(160deg,#ffe259,#ffa751 55%,#8a3d00)" },
-    { id: 6, name: "Standoff 2", cur: "Gold", packs: 4, emoji: "🎯", bg: "linear-gradient(160deg,#b0bec5,#546e7a 55%,#1c262b)" },
+    { id: 1, name: "PUBG Mobile", cur: "UC", from: 13000, packs: 4, emoji: "🪖", bg: "linear-gradient(150deg,#ffcf7a,#e0812a 55%,#6b3210)" },
+    { id: 2, name: "Free Fire", cur: "Olmos", from: 13000, packs: 4, emoji: "🔥", bg: "linear-gradient(150deg,#ff9a6b,#e5374a 55%,#5b0f2a)" },
+    { id: 3, name: "Mobile Legends", cur: "Olmos", from: 20000, packs: 4, emoji: "⚔️", bg: "linear-gradient(150deg,#8fd3ff,#4a6cf7 55%,#231d6b)" },
+    { id: 4, name: "Clash of Clans", cur: "Gems", from: 15000, packs: 5, emoji: "🏰", bg: "linear-gradient(150deg,#b5f07a,#38b26a 55%,#11452f)" },
+    { id: 5, name: "Brawl Stars", cur: "Gems", from: 15000, packs: 5, emoji: "⭐", bg: "linear-gradient(150deg,#ffe98a,#ffaa3b 55%,#8a3a00)" },
+    { id: 6, name: "Standoff 2", cur: "Gold", from: 12000, packs: 4, emoji: "🎯", bg: "linear-gradient(150deg,#cfd8e3,#5f7488 55%,#1a2530)" },
   ],
   services: [
-    { id: 101, name: "Telegram Premium", cur: "1–12 oy", packs: 3, emoji: "💎", bg: "linear-gradient(160deg,#a78bfa,#6d28d9 55%,#2e1065)" },
-    { id: 102, name: "Telegram Stars", cur: "Stars", packs: 6, emoji: "🌟", bg: "linear-gradient(160deg,#fde68a,#f59e0b 55%,#78350f)" },
-    { id: 103, name: "Steam", cur: "Hamyon", packs: 4, emoji: "🎮", bg: "linear-gradient(160deg,#60a5fa,#1e3a8a 55%,#0b1530)" },
+    { id: 101, name: "Telegram Premium", cur: "1–12 oy", from: 55000, packs: 3, emoji: "💎", bg: "linear-gradient(150deg,#c7b2ff,#7c3aed 55%,#2a0f63)" },
+    { id: 102, name: "Telegram Stars", cur: "Stars", from: 9000, packs: 6, emoji: "🌟", bg: "linear-gradient(150deg,#fff0a8,#f5a70b 55%,#7a3b0c)" },
+    { id: 103, name: "Steam", cur: "Hamyon", from: 30000, packs: 4, emoji: "🎮", bg: "linear-gradient(150deg,#8ec5ff,#1e4bb8 55%,#0a1638)" },
   ],
 };
 
-const BANNERS = [
-  { title: "Telegram<br>Premium", text: "Ajoyib imkoniyatlar dunyosini kashf eting", btn: "PREMIUM OLISH ⭐",
-    bg: "radial-gradient(120% 90% at 80% 20%,#3b2a8a 0%,#151a3d 55%,#0b1026 100%)", art: "star" },
-  { title: "PUBG<br>UC aksiya", text: "Yangi yil munosabati bilan UC paketlarga chegirma", btn: "UC OLISH 🪖",
-    bg: "radial-gradient(120% 90% at 80% 20%,#a0521d 0%,#3a1d0d 60%,#140a05 100%)", art: "gem", gem: "#ffb648" },
-  { title: "Free Fire<br>olmoslar", text: "Olmoslar bir necha daqiqada hisobingizda", btn: "OLMOS OLISH 💎",
-    bg: "radial-gradient(120% 90% at 80% 20%,#a8203a 0%,#3d0d1b 60%,#14050a 100%)", art: "gem", gem: "#5ad1ff" },
+const SLIDES = [
+  { tag: "❄️ Qishki aksiya", title: "Yangi yil<br>chegirmalari", text: "Barcha paketlarga −10% gacha", btn: "Ko'rish", art: "flake",
+    bg: "radial-gradient(120% 120% at 85% 20%,#7a5cff 0%,#3a2a9a 40%,#101446 100%)" },
+  { tag: "💎 Premium", title: "Telegram<br>Premium", text: "Do'stingizga sovg'a qiling", btn: "Sovg'a qilish", art: "gift",
+    bg: "radial-gradient(120% 120% at 85% 20%,#2fd6c0 0%,#1a6f9a 45%,#0b2244 100%)" },
+  { tag: "⚡ 2–3 daqiqa", title: "UC va olmos<br>tezkor", text: "To'lovdan so'ng darhol hisobingizda", btn: "Sotib olish", art: "gem",
+    bg: "radial-gradient(120% 120% at 85% 20%,#ff6fb5 0%,#a0307e 45%,#2b0f3f 100%)" },
 ];
 
-// ================== Foydalanuvchi ==================
-const user = tg?.initDataUnsafe?.user;
-if (user) {
-  const full = [user.first_name, user.last_name].filter(Boolean).join(" ");
-  document.getElementById("userName").textContent = full;
-  document.getElementById("avatarLetter").textContent = (user.first_name || "M")[0].toUpperCase();
-  if (user.photo_url) {
-    document.getElementById("avatarLetter").outerHTML = `<img src="${user.photo_url}" alt="">`;
-  }
-}
+const fmt = (n) => n.toLocaleString("ru-RU").replace(/,/g, " ");
 
-// ================== Tungi / kunduzgi rejim ==================
+// ================== Foydalanuvchi ==================
+(function user() {
+  const h = new Date().getHours();
+  const greet = h < 5 ? "Xayrli tun" : h < 12 ? "Xayrli tong" : h < 18 ? "Xayrli kun" : "Xayrli kech";
+  document.querySelector(".hello").textContent = greet + " ❄️";
+  const u = tg?.initDataUnsafe?.user;
+  if (!u) return;
+  document.getElementById("userName").textContent = [u.first_name, u.last_name].filter(Boolean).join(" ");
+  const letter = document.getElementById("avatarLetter");
+  letter.textContent = (u.first_name || "M")[0].toUpperCase();
+  if (u.photo_url) {
+    const img = new Image();
+    img.alt = "";
+    img.onload = () => letter.replaceWith(img);
+    img.src = u.photo_url;
+  }
+})();
+
+// ================== Rejim ==================
 const MOON = "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z";
-const SUN = "M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z";
+const SUN = "M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z";
 function setTheme(t) {
   document.documentElement.dataset.theme = t;
   document.getElementById("themeIcon").setAttribute("d", t === "dark" ? SUN : MOON);
   localStorage.setItem("theme", t);
-  tg?.setHeaderColor?.(t === "dark" ? "#111829" : "#f7f9ff");
-  tg?.setBackgroundColor?.(t === "dark" ? "#0d1220" : "#eef2fb");
+  const bg = t === "dark" ? "#050816" : "#e6eefa";
+  tg?.setHeaderColor?.(bg);
+  tg?.setBackgroundColor?.(bg);
+  tg?.setBottomBarColor?.(bg);
 }
-setTheme(localStorage.getItem("theme") || tg?.colorScheme || "light");
+setTheme(localStorage.getItem("theme") || "dark");
 document.getElementById("btnTheme").onclick = () => {
-  tg?.HapticFeedback?.impactOccurred("light");
+  haptic();
   setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 };
 
-// ================== Qor yog'ishi ==================
-(function snowfall() {
-  const box = document.getElementById("snow");
-  const flakes = ["❄", "❅", "•", "❆"];
-  for (let i = 0; i < 26; i++) {
-    const f = document.createElement("i");
-    f.textContent = flakes[i % flakes.length];
-    f.style.left = Math.random() * 100 + "vw";
-    f.style.fontSize = 8 + Math.random() * 12 + "px";
-    f.style.animationDuration = 7 + Math.random() * 9 + "s";
-    f.style.animationDelay = -Math.random() * 15 + "s";
-    f.style.setProperty("--dx", (Math.random() * 80 - 40) + "px");
-    f.style.opacity = 0.3 + Math.random() * 0.5;
-    box.appendChild(f);
+// ================== Yulduzlar ==================
+(function stars() {
+  const box = document.getElementById("stars");
+  let html = "";
+  for (let i = 0; i < 46; i++) {
+    const s = Math.random() < 0.15 ? 3 : 2;
+    html += `<i style="left:${Math.random() * 100}%;top:${Math.random() * 62}%;width:${s}px;height:${s}px;animation-delay:${-Math.random() * 3}s;animation-duration:${2 + Math.random() * 3}s"></i>`;
   }
+  box.innerHTML = html;
 })();
 
-// ================== Gulchambar ==================
-(function garland() {
-  const el = document.getElementById("garland");
-  const colors = ["#ff4d6d", "#ffd23f", "#3ddc97", "#4cc9f0", "#c77dff", "#ff9f1c"];
-  const n = 18;
-  // simni 2 ta egri bo'lak qilib chizamiz
-  el.innerHTML = `<svg class="wire" viewBox="0 0 100 40" preserveAspectRatio="none">
-      <path d="M0 6 Q25 26 50 8 T100 6" fill="none" stroke="#2f4a3a" stroke-width=".6"/>
-    </svg>
-    <span style="position:absolute;left:8px;top:-2px;width:14px;height:14px;border-radius:50%;background:#2f6b4f;border:2px solid #1f3d2e"></span>
-    <span style="position:absolute;right:8px;top:-2px;width:14px;height:14px;border-radius:50%;background:#2f6b4f;border:2px solid #1f3d2e"></span>`;
-  // egri chiziq ustidagi nuqtalar: Q25 26 50 8 va T100 6 (kvadratik Bezye)
-  const y = (x) => {
-    if (x <= 50) { const t = x / 50; return (1 - t) ** 2 * 6 + 2 * (1 - t) * t * 26 + t * t * 8; }
-    const t = (x - 50) / 50; return (1 - t) ** 2 * 8 + 2 * (1 - t) * t * -10 + t * t * 6;
+// ================== Qor (canvas) ==================
+(function snow() {
+  const c = document.getElementById("snow");
+  const ctx = c.getContext("2d");
+  let W, H, dpr, flakes = [];
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = c.width = innerWidth * dpr;
+    H = c.height = innerHeight * dpr;
+  }
+  resize();
+  addEventListener("resize", resize);
+  const N = Math.min(70, Math.round(innerWidth / 6));
+  for (let i = 0; i < N; i++) {
+    flakes.push({ x: Math.random() * W, y: Math.random() * H, r: (0.6 + Math.random() * 2.2) * dpr,
+      s: (0.3 + Math.random() * 0.9) * dpr, w: Math.random() * Math.PI * 2, o: 0.35 + Math.random() * 0.55 });
+  }
+  let t = 0;
+  function frame() {
+    t += 0.006;
+    ctx.clearRect(0, 0, W, H);
+    const light = document.documentElement.dataset.theme === "light";
+    for (const f of flakes) {
+      f.y += f.s;
+      f.x += Math.sin(t + f.w) * 0.35 * dpr + 0.15 * dpr;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      if (f.x > W + 5) f.x = -5;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = light ? `rgba(120,160,220,${f.o * 0.7})` : `rgba(235,245,255,${f.o})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+// ================== Muz karta: barmoq bilan 3D qiyshayish ==================
+(function tilt() {
+  const card = document.getElementById("iceCard");
+  const move = (x, y) => {
+    const r = card.getBoundingClientRect();
+    const px = (x - r.left) / r.width - 0.5, py = (y - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(700px) rotateY(${px * 10}deg) rotateX(${-py * 10}deg)`;
   };
-  for (let i = 1; i < n; i++) {
-    const x = (i / n) * 100;
-    const b = document.createElement("i");
-    b.className = "bulb";
-    const c = colors[i % colors.length];
-    b.style.cssText = `left:${x}%;top:${(y(x) / 40) * 100 + 2}%;background:${c};box-shadow:0 0 8px 2px ${c}aa;animation-delay:${(i % 3) * 0.5}s`;
-    el.appendChild(b);
-  }
+  card.addEventListener("pointermove", (e) => move(e.clientX, e.clientY));
+  card.addEventListener("pointerleave", () => (card.style.transform = ""));
+  card.addEventListener("touchend", () => (card.style.transform = ""));
 })();
 
-// ================== Banner + Yangi yilgacha taymer ==================
-function bannerArt(b) {
-  if (b.art === "star") {
-    return `<svg class="banner-art" viewBox="0 0 200 180">
-      <defs>
-        <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#4338ca"/></linearGradient>
-        <linearGradient id="tail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#60a5fa" stop-opacity="0"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
-        <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      </defs>
-      <path d="M40 175 C70 140 95 120 120 95" stroke="url(#tail)" stroke-width="14" stroke-linecap="round" fill="none" opacity=".6"/>
-      <polygon filter="url(#glow)" fill="url(#sg)" stroke="#e9d5ff" stroke-width="2" points="125,20 143,62 188,66 154,95 165,140 125,116 85,140 96,95 62,66 107,62"/>
-      <polygon fill="#a78bfa" opacity=".9" points="40,60 46,74 61,75 50,85 53,100 40,92 27,100 30,85 19,75 34,74"/>
-      <polygon fill="#22d3ee" opacity=".8" points="185,110 195,118 190,132 178,132 173,118"/>
-      <polygon fill="#c084fc" opacity=".8" points="70,20 78,26 74,36 66,36 62,26"/>
-    </svg>`;
-  }
-  return `<svg class="banner-art" viewBox="0 0 200 180">
-      <defs><linearGradient id="g${b.gem.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${b.gem}"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient></defs>
-      <g filter="drop-shadow(0 0 12px ${b.gem})">
-        <polygon fill="url(#g${b.gem.slice(1)})" points="80,40 160,40 190,75 120,160 50,75"/>
-        <path fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" d="M50 75H190M80 40 100 75 120 160 140 75 160 40"/>
-      </g>
-      <polygon fill="${b.gem}" opacity=".7" points="30,110 45,110 52,120 37,138 22,120"/>
-    </svg>`;
-}
+// ================== Slayder ==================
+const ART = {
+  flake: `<svg class="slide-art" viewBox="0 0 120 120"><g class="float"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9d8ff"/></linearGradient></defs>
+    <g stroke="url(#fg)" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M60 10v100M17 35l86 50M17 85l86-50"/>
+      <path d="M60 26l-10-10M60 26l10-10M60 94l-10 10M60 94l10 10M31 43l-14 1M31 43l-6-13M89 77l14-1M89 77l6 13M31 77l-6 13M31 77l-14-1M89 43l6-13M89 43l14 1"/>
+    </g><circle cx="60" cy="60" r="9" fill="#fff"/></g></svg>`,
+  gift: `<svg class="slide-art" viewBox="0 0 120 120"><g class="float">
+    <rect x="22" y="50" width="76" height="56" rx="8" fill="#ffffff" opacity=".95"/>
+    <rect x="16" y="38" width="88" height="20" rx="6" fill="#e9f4ff"/>
+    <rect x="53" y="38" width="14" height="68" fill="#3ef2c4"/>
+    <path d="M60 38c-8-18-30-18-26-4 3 8 18 6 26 4zM60 38c8-18 30-18 26-4-3 8-18 6-26 4z" fill="#46b8ff"/>
+    <circle cx="96" cy="26" r="4" fill="#fff"/><circle cx="20" cy="20" r="2.5" fill="#fff"/></g></svg>`,
+  gem: `<svg class="slide-art" viewBox="0 0 120 120"><g class="float"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#9fe8ff"/><stop offset="1" stop-color="#5a3bd6"/></linearGradient></defs>
+    <polygon points="34,30 86,30 108,56 60,108 12,56" fill="url(#gg)"/>
+    <path d="M12 56h96M34 30l14 26 12 52 12-52 14-26M48 56l12-26 12 26" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+    <circle cx="98" cy="20" r="3" fill="#fff"/><circle cx="18" cy="96" r="2" fill="#fff"/></g></svg>`,
+};
+const FROST = `<svg class="slide-frost" viewBox="0 0 400 46" preserveAspectRatio="none"><path d="M0 30 Q50 14 100 26 T200 22 T300 28 T400 20 V46 H0Z" fill="rgba(255,255,255,.18)"/><path d="M0 40 Q70 28 150 38 T300 34 T400 36 V46 H0Z" fill="rgba(255,255,255,.28)"/></svg>`;
 
-const HILLS = `<svg class="hills" viewBox="0 0 400 70" preserveAspectRatio="none">
-  <path d="M0 40 Q60 20 120 38 T240 34 T400 30 V70 H0Z" fill="#c9d6f2" opacity=".35"/>
-  <path d="M0 55 Q80 35 170 52 T400 46 V70 H0Z" fill="#eaf1ff" opacity=".9"/>
-</svg>`;
-
-function stars() {
-  let s = "";
-  for (let i = 0; i < 14; i++) {
-    s += `<i style="left:${Math.random() * 95}%;top:${Math.random() * 70}%;font-size:${6 + Math.random() * 8}px;animation-delay:${-Math.random() * 3}s">✦</i>`;
-  }
-  return `<div class="banner-stars">${s}</div>`;
-}
-
-const track = document.getElementById("bannerTrack");
-const dots = document.getElementById("bannerDots");
-track.innerHTML = BANNERS.map((b) => `
-  <article class="banner" style="background:${b.bg}">
-    ${stars()}
-    ${bannerArt(b)}
-    ${HILLS}
-    <div class="banner-snowbtn">❄</div>
-    <h2>${b.title}</h2>
-    <p>${b.text}</p>
-    <div class="banner-bottom">
-      <button class="banner-btn">${b.btn}</button>
-      <div class="countdown">
-        <div class="cd"><b class="gold" data-cd="d">00</b><span>kun</span></div>
-        <div class="cd"><b data-cd="h">00</b><span>soat</span></div>
-        <div class="cd"><b data-cd="m">00</b><span>daq</span></div>
-        <div class="cd"><b data-cd="s">00</b><span>son</span></div>
+const slidesEl = document.getElementById("slides");
+const dotsEl = document.getElementById("dots");
+slidesEl.innerHTML = SLIDES.map((s) => `
+  <article class="slide" style="background:${s.bg}">
+    ${ART[s.art]}${FROST}
+    <span class="slide-tag">${s.tag}</span>
+    <h2>${s.title}</h2>
+    <p>${s.text}</p>
+    <div class="slide-foot">
+      <button class="slide-btn">${s.btn} →</button>
+      <div class="timer">
+        <div class="t-box"><b data-t="d">00</b><small>kun</small></div>
+        <div class="t-box"><b data-t="h">00</b><small>soat</small></div>
+        <div class="t-box"><b data-t="m">00</b><small>daq</small></div>
       </div>
     </div>
   </article>`).join("");
-dots.innerHTML = BANNERS.map((_, i) => `<i class="${i === 0 ? "on" : ""}"></i>`).join("");
+dotsEl.innerHTML = SLIDES.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("");
 
-let slide = 0;
-function goTo(i) {
-  slide = (i + BANNERS.length) % BANNERS.length;
-  track.style.transform = `translateX(-${slide * 100}%)`;
-  [...dots.children].forEach((d, k) => d.classList.toggle("on", k === slide));
+let cur = 0;
+slidesEl.addEventListener("scroll", () => {
+  const i = Math.round(slidesEl.scrollLeft / (slidesEl.clientWidth + 12));
+  if (i !== cur) { cur = i; [...dotsEl.children].forEach((d, k) => d.classList.toggle("on", k === i)); }
+}, { passive: true });
+let auto = setInterval(next, 5000);
+function next() {
+  const i = (cur + 1) % SLIDES.length;
+  slidesEl.scrollTo({ left: i * (slidesEl.clientWidth + 12), behavior: "smooth" });
 }
-let auto = setInterval(() => goTo(slide + 1), 5000);
-// barmoq bilan surish
-let sx = null;
-track.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; clearInterval(auto); }, { passive: true });
-track.addEventListener("touchend", (e) => {
-  if (sx === null) return;
-  const dx = e.changedTouches[0].clientX - sx;
-  if (Math.abs(dx) > 40) goTo(slide + (dx < 0 ? 1 : -1));
-  sx = null;
-  auto = setInterval(() => goTo(slide + 1), 5000);
-});
+slidesEl.addEventListener("touchstart", () => clearInterval(auto), { passive: true });
+slidesEl.addEventListener("touchend", () => { clearInterval(auto); auto = setInterval(next, 6000); });
 
 function tick() {
   const now = new Date();
-  const ny = new Date(now.getFullYear() + 1, 0, 1);
-  let diff = Math.max(0, Math.floor((ny - now) / 1000));
-  const v = { d: Math.floor(diff / 86400), h: Math.floor(diff / 3600) % 24, m: Math.floor(diff / 60) % 60, s: diff % 60 };
-  document.querySelectorAll("[data-cd]").forEach((el) => { el.textContent = String(v[el.dataset.cd]).padStart(2, "0"); });
+  const diff = Math.max(0, Math.floor((new Date(now.getFullYear() + 1, 0, 1) - now) / 1000));
+  const v = { d: Math.floor(diff / 86400), h: Math.floor(diff / 3600) % 24, m: Math.floor(diff / 60) % 60 };
+  document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = String(v[el.dataset.t]).padStart(2, "0")));
 }
 tick();
-setInterval(tick, 1000);
+setInterval(tick, 15000);
 
-// ================== Tablar va mahsulotlar ==================
+// ================== Tablar va kartalar ==================
 const grid = document.getElementById("grid");
-function renderGrid(tab) {
+function render(tab) {
   const list = PRODUCTS[tab];
-  if (!list.length) { grid.innerHTML = `<div class="empty">Hozircha mahsulot yo'q</div>`; return; }
-  grid.innerHTML = list.map((p) => `
-    <button class="game" data-id="${p.id}">
-      <div class="game-img snow" style="background:${p.bg}">
-        <span class="badge">${p.packs}</span>
-        ${p.img ? `<img src="${p.img}" alt="${p.name}">` : `<span class="emoji">${p.emoji}</span>`}
-        <span class="cur">${p.cur}</span>
+  grid.innerHTML = list.length ? list.map((p, i) => `
+    <button class="card" data-id="${p.id}" style="animation-delay:${i * 60}ms">
+      <div class="card-art" style="background:${p.bg}">
+        <span class="badge">${p.cur}</span>
+        ${p.img ? `<img src="${p.img}" alt="">` : `<span class="emoji">${p.emoji}</span>`}
       </div>
-      <div class="game-name">${p.name}</div>
-    </button>`).join("");
+      <div class="card-body">
+        <div class="card-name">${p.name}</div>
+        <div class="card-meta">
+          <span class="card-price"><b>${fmt(p.from)}</b> so'mdan</span>
+          <span class="fast">⚡2–3 daq</span>
+        </div>
+      </div>
+    </button>`).join("") : `<div class="empty">Hozircha mahsulot yo'q</div>`;
 }
-renderGrid("games");
+render("games");
 
-const tabs = document.querySelector(".tabs");
-tabs.querySelectorAll(".tab").forEach((btn) => {
-  btn.onclick = () => {
-    tg?.HapticFeedback?.selectionChanged();
-    tabs.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b === btn));
-    tabs.classList.toggle("second", btn.dataset.tab === "services");
-    renderGrid(btn.dataset.tab);
+const seg = document.getElementById("seg");
+seg.querySelectorAll(".seg-btn").forEach((b) => {
+  b.onclick = () => {
+    tg?.HapticFeedback?.selectionChanged?.();
+    seg.querySelectorAll(".seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+    seg.classList.toggle("right", b.dataset.tab === "services");
+    render(b.dataset.tab);
   };
 });
 
 grid.addEventListener("click", (e) => {
-  const card = e.target.closest(".game");
-  if (!card) return;
-  tg?.HapticFeedback?.impactOccurred("medium");
-  // Keyingi bosqichda: paketlar sahifasi ochiladi
+  if (!e.target.closest(".card")) return;
+  haptic("medium");
   const msg = "Paketlar sahifasi keyingi bosqichda qo'shiladi";
   tg?.showAlert ? tg.showAlert(msg) : alert(msg);
+});
+
+// ================== Pastki menyu ==================
+const dock = document.getElementById("dock");
+const glow = document.getElementById("dockGlow");
+dock.querySelectorAll(".dock-item").forEach((b, i) => {
+  b.onclick = () => {
+    haptic();
+    dock.querySelectorAll(".dock-item").forEach((x) => x.classList.toggle("active", x === b));
+    glow.style.transform = `translateX(${i * 100}%)`;
+  };
 });

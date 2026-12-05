@@ -2,106 +2,124 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>Game Shop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>XPcoin.uz</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="snow" aria-hidden="true"></div>
+  <!-- Fon: qutb shafag'i, yulduzlar, tog'lar, qor -->
+  <div class="sky" aria-hidden="true">
+    <div class="aurora a1"></div>
+    <div class="aurora a2"></div>
+    <div class="aurora a3"></div>
+    <div class="stars" id="stars"></div>
+    <svg class="peaks" viewBox="0 0 400 120" preserveAspectRatio="none">
+      <path class="peak-back" d="M0 120 L0 70 L40 45 L70 62 L110 28 L150 58 L185 40 L230 72 L270 34 L310 60 L350 42 L400 66 L400 120Z"/>
+      <path class="peak-front" d="M0 120 L0 92 L50 70 L90 86 L135 60 L175 88 L220 74 L260 94 L300 72 L345 90 L400 80 L400 120Z"/>
+      <path class="peak-snow" d="M110 28 L122 40 L114 38 L106 44 L98 37Z M270 34 L282 46 L274 44 L266 49 L259 43Z M185 40 L195 49 L188 48 L180 52 L176 47Z"/>
+    </svg>
+  </div>
+  <canvas id="snow" aria-hidden="true"></canvas>
 
   <main class="app">
     <!-- Sarlavha -->
     <header class="top">
       <div class="user">
-        <div class="avatar" id="avatar">
-          <span id="avatarLetter">M</span>
-          <svg class="hat" viewBox="0 0 40 30" aria-hidden="true">
-            <path d="M4 24 C10 6 24 0 34 8 L30 14 C26 10 20 12 16 22 Z" fill="#e53935"/>
-            <circle cx="34" cy="8" r="4" fill="#fff"/>
-            <rect x="1" y="20" width="22" height="8" rx="4" fill="#fff"/>
-          </svg>
+        <div class="avatar-ring">
+          <div class="avatar" id="avatar"><span id="avatarLetter">M</span></div>
         </div>
-        <div>
-          <div class="hello">Salom <span class="flake">❄</span></div>
+        <div class="user-text">
+          <div class="hello">Xayrli kech ❄️</div>
           <div class="name" id="userName">Mehmon</div>
         </div>
       </div>
       <div class="top-actions">
-        <button class="pill snow" id="btnReviews">
-          <span class="pill-ico">💬<i class="dot"></i></span> Fikrlar
+        <button class="icon-btn glass" id="btnReviews" aria-label="Fikrlar">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
+          <i class="ping"></i>
         </button>
-        <button class="round snow" id="btnTheme" aria-label="Rejimni almashtirish">
-          <svg viewBox="0 0 24 24" width="20" height="20"><path id="themeIcon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <button class="icon-btn glass" id="btnTheme" aria-label="Rejimni almashtirish">
+          <svg viewBox="0 0 24 24"><path id="themeIcon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
       </div>
     </header>
 
-    <!-- Balans -->
-    <section class="card balance snow">
-      <div class="bal-left">
-        <div class="bal-ico">
-          <svg viewBox="0 0 24 24" width="26" height="26"><rect x="2" y="6" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="5" y="3" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".55"/><circle cx="10.5" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-        </div>
-        <div>
-          <div class="muted small">Balans</div>
-          <div class="bal-sum"><b id="balance">0</b> so'm</div>
-        </div>
+    <!-- Muz karta: balans -->
+    <section class="ice-card" id="iceCard">
+      <div class="ice-shine"></div>
+      <svg class="ice-flake" viewBox="0 0 100 100" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none">
+          <path d="M50 6v88M12 28l76 44M12 72l76-44"/>
+          <path d="M50 18l-8-8M50 18l8-8M50 82l-8 8M50 82l8 8M22 34l-11 1M22 34l-4-10M78 66l11-1M78 66l4 10M22 66l-4 10M22 66l-11-1M78 34l4-10M78 34l11 1"/>
+        </g>
+      </svg>
+      <div class="ice-head">
+        <span class="chip">💠 XPcoin hamyon</span>
+        <span class="chip chip-hot">❄️ Qishki bonus +5%</span>
       </div>
-      <button class="btn-primary" id="btnTopup"><span>＋</span> To'ldirish</button>
+      <div class="ice-label">Balansingiz</div>
+      <div class="ice-sum"><b id="balance">0</b><span>so'm</span></div>
+      <div class="ice-actions">
+        <button class="btn-aurora" id="btnTopup">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> To'ldirish
+        </button>
+        <button class="btn-ghost" id="btnHistory">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> Tarix
+        </button>
+      </div>
     </section>
 
     <!-- Tezkor tugmalar -->
     <section class="quick">
-      <button class="tile snow"><span class="tile-ico">🎁</span>Sovg'alar</button>
-      <button class="tile snow"><span class="tile-ico">📱</span>Raqamlar</button>
-      <button class="tile snow"><span class="tile-ico">🎧</span>Yordam</button>
+      <button class="q-item"><span class="q-ico g1">🎁</span><span>Sovg'alar</span></button>
+      <button class="q-item"><span class="q-ico g2">📱</span><span>Raqamlar</span></button>
+      <button class="q-item"><span class="q-ico g3">🏷️</span><span>Promokod</span></button>
+      <button class="q-item"><span class="q-ico g4">💬</span><span>Yordam</span></button>
     </section>
-
-    <!-- Gulchambar -->
-    <div class="garland" id="garland" aria-hidden="true"></div>
 
     <!-- Banner karusel -->
-    <section class="banner-wrap">
-      <div class="banner-track" id="bannerTrack"></div>
-      <div class="banner-dots" id="bannerDots"></div>
+    <section class="slider">
+      <div class="slides" id="slides"></div>
+      <div class="dots" id="dots"></div>
     </section>
 
-    <!-- Tablar + qidiruv -->
-    <section class="tabs-row">
-      <div class="tabs snow">
-        <button class="tab active" data-tab="games">O'yinlar</button>
-        <button class="tab" data-tab="services">Xizmatlar</button>
-        <i class="tab-indicator"></i>
-      </div>
-      <button class="round snow" id="btnSearch" aria-label="Qidirish">
-        <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <!-- Bo'lim sarlavhasi + tablar -->
+    <section class="section-head">
+      <h3>Do'kon <span class="spark">✦</span></h3>
+      <button class="icon-btn glass small" id="btnSearch" aria-label="Qidirish">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
       </button>
     </section>
+    <div class="seg glass" id="seg">
+      <i class="seg-glow"></i>
+      <button class="seg-btn active" data-tab="games">🎮 O'yinlar</button>
+      <button class="seg-btn" data-tab="services">⭐ Xizmatlar</button>
+    </div>
 
-    <!-- Mahsulotlar -->
     <section class="grid" id="grid"></section>
   </main>
 
   <!-- Pastki menyu -->
-  <nav class="bottom-nav snow">
-    <button class="nav-item active">
-      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-      Bosh sahifa
+  <nav class="dock glass" id="dock">
+    <i class="dock-glow" id="dockGlow"></i>
+    <button class="dock-item active">
+      <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>
+      <span>Asosiy</span>
     </button>
-    <button class="nav-item">
-      <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2M7 6V4h10v2"/></svg>
-      Balans
+    <button class="dock-item">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="3"/><path d="M3.5 10h17M15.5 14.5h2"/></svg>
+      <span>Balans</span>
     </button>
-    <button class="nav-item">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      Tarix
+    <button class="dock-item">
+      <svg viewBox="0 0 24 24"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6M9 14.5h6M9 7.5h3"/></svg>
+      <span>Tarix</span>
     </button>
-    <button class="nav-item">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>
-      Profil
+    <button class="dock-item">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c1.2-3.6 4-5.4 7.2-5.4s6 1.8 7.2 5.4"/></svg>
+      <span>Profil</span>
     </button>
   </nav>
 
