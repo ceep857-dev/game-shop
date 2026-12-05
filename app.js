@@ -8,7 +8,7 @@ const haptic = (type = "light") => tg?.HapticFeedback?.impactOccurred?.(type);
 const PRODUCTS = {
   games: [
     { id: 1, name: "PUBG Mobile", cur: "UC", from: 13000, packs: 4, emoji: "🪖", img: "img/pubg.png", bg: "linear-gradient(150deg,#ffcf7a,#e0812a 55%,#6b3210)" },
-    { id: 2, name: "Free Fire", cur: "Olmos", curKey: "diamonds", from: 13000, packs: 4, emoji: "🔥", img: "img/freefire.jpg?v=1", bg: "linear-gradient(150deg,#ff9a6b,#e5374a 55%,#5b0f2a)" },
+    { id: 2, name: "Free Fire", cur: "Olmos", curKey: "diamonds", from: 13000, packs: 4, emoji: "🔥", img: "img/freefire.jpg?v=2", bg: "linear-gradient(150deg,#ff9a6b,#e5374a 55%,#5b0f2a)" },
     { id: 3, name: "Mobile Legends", cur: "Olmos", curKey: "diamonds", from: 20000, packs: 4, emoji: "⚔️", img: "img/mlbb.jpg?v=1", bg: "linear-gradient(150deg,#8fd3ff,#4a6cf7 55%,#231d6b)" },
     { id: 4, name: "Clash of Clans", cur: "Gems", from: 15000, packs: 5, emoji: "🏰", img: "img/coc.jpg?v=1", bg: "linear-gradient(150deg,#b5f07a,#38b26a 55%,#11452f)" },
     { id: 5, name: "Brawl Stars", cur: "Gems", from: 15000, packs: 5, emoji: "⭐", img: "img/brawl.jpg?v=1", bg: "linear-gradient(150deg,#ffe98a,#ffaa3b 55%,#8a3a00)" },
