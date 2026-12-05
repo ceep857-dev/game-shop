@@ -65,7 +65,7 @@ function applyLang(code) {
   const l = LANGS.find((x) => x[0] === code);
   document.getElementById("langFlag").textContent = l[1];
   document.getElementById("langCode").textContent = code.toUpperCase();
-  if (typeof renderSlides === "function") { renderSlides(); render(currentTab); renderLangGrid(); renderOrders(); }
+  if (typeof renderSlides === "function") { renderSlides(); render(currentTab); renderLangGrid(); renderOrders(); renderPP(); }
 }
 
 // ================== Foydalanuvchi ==================
@@ -300,10 +300,13 @@ document.getElementById("qGifts").onclick = () => {
   card?.scrollIntoView({ behavior: "smooth", block: "center" });
 };
 
-// Kartani bosganda hozircha hech narsa ochilmaydi — keyingi bosqichda paketlar sahifasi ulanadi
+// O'yin kartasini bosganda — o'yin sahifasi (paketlar). Xizmatlar keyinroq.
 grid.addEventListener("click", (e) => {
-  if (!e.target.closest(".card")) return;
+  const c = e.target.closest(".card");
+  if (!c) return;
   haptic("light");
+  const id = +c.dataset.id;
+  if (PRODUCTS.games.some((g) => g.id === id)) openProduct(id);
 });
 
 // ================== Xabarcha ==================
@@ -317,20 +320,23 @@ function toast(text) {
 }
 
 // ================== Sahifalar va pastki menyu ==================
-// 0 — Asosiy, 1 — Balans, 2 — Tarix, 3 — Profil
-const VIEWS = ["viewHome", "viewBal", "viewHist", "viewProf"].map((id) => document.getElementById(id));
+// 0 — Asosiy, 1 — Balans, 2 — Tarix, 3 — Profil, 4 — O'yin sahifasi (pastki menyusiz)
+const VIEWS = ["viewHome", "viewBal", "viewHist", "viewProf", "viewProd"].map((id) => document.getElementById(id));
 const dock = document.getElementById("dock");
 const glow = document.getElementById("dockGlow");
 const dockItems = [...dock.querySelectorAll(".dock-item")];
 let view = 0;
 function goBack() { show(0); }
+let homeY = 0; // bosh sahifaga qaytganda o'sha joyga tushish uchun
 function show(i) {
   if (view === i) return;
+  if (view === 0) homeY = scrollY;
   view = i;
   VIEWS.forEach((v, k) => (v.hidden = k !== i));
   dockItems.forEach((x, k) => x.classList.toggle("active", k === i));
-  glow.style.transform = `translateX(${i * 100}%)`;
-  scrollTo(0, 0);
+  if (i < dockItems.length) glow.style.transform = `translateX(${i * 100}%)`;
+  document.body.classList.toggle("pp-open", i === 4);
+  scrollTo(0, i === 0 ? homeY : 0);
   if (tg?.BackButton) {
     if (i) { tg.BackButton.show(); tg.BackButton.onClick(goBack); }
     else { tg.BackButton.hide(); tg.BackButton.offClick(goBack); }
@@ -471,5 +477,134 @@ document.getElementById("viewProf").addEventListener("click", (e) => {
   if (row.dataset.act === "support" && tg?.openTelegramLink) tg.openTelegramLink("https://t.me/XPcoinuz_bot");
   else toast(T("soonT"));
 });
+
+// ================== O'yin sahifasi: paketlar ==================
+// Narxlarni shu yerda o'zgartirasiz. n — rasmdagi tangalar soni (1–4).
+// Bo'sh ro'yxat — «Paketlar tez orada qo'shiladi» chiqadi.
+const PACKS = {
+  1: [ // PUBG Mobile
+    { tab: "tabFast", items: [
+      { t: "60 UC", p: 12000, n: 1 }, { t: "325 UC", p: 60500, n: 1 },
+      { t: "660 UC", p: 121500, n: 2 }, { t: "1800 UC", p: 283500, n: 3 },
+      { t: "3850 UC", p: 567000, n: 4 }, { t: "8100 UC", p: 1134500, n: 4 },
+    ] },
+    { tab: "tabBundles", items: [] },
+    { tab: "tabPromo", items: [] },
+  ],
+};
+let BALANCE = 0;
+const pp = { id: 0, tab: 0, sel: null, pidOk: false };
+const ppEl = (id) => document.getElementById(id);
+
+// Oltin tangalar — paket kattaligiga qarab ko'payadi
+function coins(n, cur) {
+  const label = String(cur).slice(0, 3).toUpperCase();
+  let g = "";
+  for (let i = n - 1; i >= 0; i--) {
+    const x = 4 + i * 7, y = 14 - i * 4;
+    g += `<g transform="translate(${x} ${y}) rotate(-12 18 12)">
+      <rect x="0" y="0" width="34" height="22" rx="6" fill="url(#cg)" stroke="#7a4a08" stroke-width="1.5"/>
+      <rect x="3" y="3" width="28" height="16" rx="4" fill="none" stroke="#fff3c4" stroke-opacity=".55"/>
+      <text x="17" y="15.5" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="9" fill="#5a3404">${label}</text></g>`;
+  }
+  return `<svg viewBox="0 0 64 54"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff0a8"/><stop offset=".45" stop-color="#f5c242"/><stop offset="1" stop-color="#b9780f"/></linearGradient></defs>
+    ${g}<circle cx="54" cy="44" r="4" fill="#46b8ff" stroke="#fff" stroke-width="1.2"/></svg>`;
+}
+
+function openProduct(id) {
+  const g = PRODUCTS.games.find((x) => x.id === id);
+  if (!g) return;
+  Object.assign(pp, { id, tab: 0, sel: null, pidOk: false });
+  ppEl("ppName").textContent = g.name;
+  ppEl("ppArt").style.background = g.bg;
+  ppEl("ppArt").innerHTML = g.img ? `<img src="${g.img}" alt="">` : g.emoji;
+  ppEl("ppPid").value = "";
+  ppEl("ppMsg").textContent = "";
+  ppEl("ppMark").className = "";
+  ppEl("ppMark").textContent = "!";
+  ppEl("ppCheck").disabled = true;
+  renderPP();
+  show(4);
+}
+
+function renderPP() {
+  if (!pp.id) return;
+  const g = PRODUCTS.games.find((x) => x.id === pp.id);
+  const tabs = PACKS[pp.id] || [];
+  ppEl("ppTabs").innerHTML = tabs.map((t, i) =>
+    `<button class="${i === pp.tab ? "on" : ""}" data-i="${i}">${T(t.tab)}</button>`).join("");
+  const items = tabs[pp.tab]?.items || [];
+  ppEl("ppGrid").innerHTML = items.length ? items.map((it, i) => `
+    <button class="pk${pp.sel === i ? " on" : ""}" data-i="${i}" style="animation-delay:${i * 40}ms">
+      ${coins(it.n, g.cur)}
+      <span class="pk-txt"><b>${it.t}</b><small>${fmt(it.p)} <em>${T("sum")}</em></small></span>
+    </button>`).join("") : `<div class="empty">${T("soonPk")}</div>`;
+  updateBuy();
+}
+
+function updateBuy() {
+  const it = (PACKS[pp.id] || [])[pp.tab]?.items[pp.sel];
+  const btn = ppEl("ppBuy");
+  btn.disabled = !(pp.pidOk && it);
+  ppEl("ppBuyTxt").textContent = !pp.pidOk ? T("needId") : !it ? T("choosePk") : `${T("buy")} · ${fmt(it.p)} ${T("sum")}`;
+}
+
+ppEl("ppTabs").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  tg?.HapticFeedback?.selectionChanged?.();
+  pp.tab = +b.dataset.i;
+  pp.sel = null;
+  renderPP();
+});
+ppEl("ppGrid").addEventListener("click", (e) => {
+  const b = e.target.closest(".pk");
+  if (!b) return;
+  tg?.HapticFeedback?.selectionChanged?.();
+  pp.sel = +b.dataset.i;
+  ppEl("ppGrid").querySelectorAll(".pk").forEach((x) => x.classList.toggle("on", x === b));
+  updateBuy();
+});
+
+// Player ID: faqat raqamlar. «Tekshirish» hozircha faqat ko'rinishini tekshiradi —
+// o'yinchi nomini aniqlash keyin server orqali ulanadi.
+const pidIn = ppEl("ppPid");
+pidIn.addEventListener("input", () => {
+  pidIn.value = pidIn.value.replace(/\D/g, "");
+  pp.pidOk = false;
+  ppEl("ppCheck").disabled = pidIn.value.length < 5;
+  ppEl("ppMark").className = "";
+  ppEl("ppMark").textContent = "!";
+  ppEl("ppMsg").textContent = "";
+  updateBuy();
+});
+function checkPid() {
+  const ok = /^\d{5,12}$/.test(pidIn.value);
+  pp.pidOk = ok;
+  ppEl("ppMark").className = ok ? "ok" : "";
+  ppEl("ppMark").textContent = ok ? "✓" : "!";
+  ppEl("ppMsg").className = "pp-msg " + (ok ? "ok" : "bad");
+  ppEl("ppMsg").textContent = T(ok ? "pidOk" : "pidBad");
+  tg?.HapticFeedback?.notificationOccurred?.(ok ? "success" : "error");
+  if (ok) pidIn.blur();
+  updateBuy();
+}
+ppEl("ppCheck").onclick = checkPid;
+pidIn.addEventListener("keydown", (e) => { if (e.key === "Enter" && !ppEl("ppCheck").disabled) checkPid(); });
+
+ppEl("ppBack").onclick = () => { haptic(); show(0); };
+ppEl("ppBal").onclick = () => { haptic(); show(1); };
+ppEl("ppBuy").onclick = () => {
+  const it = (PACKS[pp.id] || [])[pp.tab]?.items[pp.sel];
+  if (!it || !pp.pidOk) return;
+  if (BALANCE < it.p) {
+    tg?.HapticFeedback?.notificationOccurred?.("warning");
+    toast(T("noBal"));
+    setTimeout(() => show(1), 1300);
+    return;
+  }
+  toast(T("soonT")); // balansdan yechish server ulanganda ishlaydi
+};
 
 applyLang(LANG);

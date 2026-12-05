@@ -7,7 +7,7 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=28">
+  <link rel="stylesheet" href="style.css?v=29">
 </head>
 <body>
   <!-- Fon: qutb shafag'i, yulduzlar, tog'lar, qor -->
@@ -248,6 +248,43 @@
       </button>
     </section>
    </div>
+   <!-- ================= O'yin sahifasi (paketlar) ================= -->
+   <div class="view" id="viewProd" hidden>
+    <header class="pp-top">
+      <button class="pill glass" id="ppBack"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span data-i18n="back">Orqaga</span></button>
+      <button class="pill glass" id="ppBal"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="3"/><path d="M3.5 10h17M15.5 14.5h2"/></svg><b class="bal-val">0</b><span data-i18n="sum">so'm</span></button>
+    </header>
+
+    <section class="pay-box pp-head">
+      <div class="pp-art" id="ppArt"></div>
+      <div class="pp-title"><h2 id="ppName">PUBG Mobile</h2><small data-i18n="fastId">ID orqali tezkor</small></div>
+    </section>
+
+    <section class="pp-info">
+      <span class="pp-info-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg></span>
+      <div><b data-i18n="impInfo">Muhim ma'lumot</b><p data-i18n="info247">24/7</p></div>
+    </section>
+
+    <section class="pay-box pp-id">
+      <label for="ppPid" data-i18n="pid">Player ID</label>
+      <div class="pp-id-row">
+        <div class="pp-input"><input id="ppPid" inputmode="numeric" autocomplete="off" maxlength="14" data-i18n-ph="pidPh" placeholder="O'yinchi ID kiriting"><i id="ppMark">!</i></div>
+        <button class="pp-check" id="ppCheck" disabled data-i18n="check">Tekshirish</button>
+      </div>
+      <small class="pp-msg" id="ppMsg"></small>
+    </section>
+
+    <h5 class="pr-h" data-i18n="choosePk">Mahsulotni tanlang</h5>
+    <div class="filters pp-tabs" id="ppTabs"></div>
+    <div class="pp-grid" id="ppGrid"></div>
+
+    <div class="pp-buy-wrap">
+      <button class="pp-buy" id="ppBuy" disabled>
+        <svg viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.6"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
+        <span id="ppBuyTxt">Avval ID ni tekshiring</span>
+      </button>
+    </div>
+   </div>
   </main>
 
   <!-- Pastki menyu -->
@@ -281,7 +318,7 @@
     <div class="lang-grid" id="langGrid"></div>
   </div>
 
-  <script src="i18n.js?v=28"></script>
-  <script src="app.js?v=28"></script>
+  <script src="i18n.js?v=29"></script>
+  <script src="app.js?v=29"></script>
 </body>
 </html>
