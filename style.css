@@ -595,3 +595,7 @@ body.sheet-open .sheet { transform: translate(-50%, 0); }
 .soc-ico svg { width: 24px; height: 24px; fill: #fff; }
 .soc-txt b { display: block; font-size: 15px; font-weight: 800; }
 .soc-txt small { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; opacity: .85; }
+
+/* Jonli gift (Lottie) */
+.card-art .lottie { position: absolute; inset: 8%; z-index: 1; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .35)); }
+.card-art.lottie-on .emoji { display: none; }

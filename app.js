@@ -26,7 +26,7 @@ const PRODUCTS = {
   services: [
     { id: 101, name: "Telegram Premium", cur: "1–12 oy", curKey: "months", from: 55000, packs: 3, emoji: "💎", img: "img/premium.jpg?v=2", bg: "linear-gradient(150deg,#c7b2ff,#7c3aed 55%,#2a0f63)" },
     { id: 102, name: "Telegram Stars", cur: "Stars", from: 9000, packs: 6, emoji: "🌟", img: "img/stars.jpg?v=1", bg: "linear-gradient(150deg,#fff0a8,#f5a70b 55%,#7a3b0c)" },
-    { id: 104, name: "Telegram Gifts", cur: "Sovg'alar", curKey: "gifts", emoji: "🎁", bg: "linear-gradient(150deg,#ffc2e2,#e0457b 50%,#5b1a6b)" },
+    { id: 104, name: "Telegram Gifts", cur: "Sovg'alar", curKey: "gifts", emoji: "🧸", lottie: "img/gift-bear.json?v=1", bg: "linear-gradient(150deg,#ffc2e2,#e0457b 50%,#5b1a6b)" },
     { id: 103, name: "Steam", cur: "Hamyon", curKey: "steamw", from: 30000, packs: 4, emoji: "🎮", img: "img/steam.jpg?v=1", bg: "linear-gradient(150deg,#8ec5ff,#1e4bb8 55%,#0a1638)" },
   ],
 };
@@ -247,11 +247,39 @@ function render(tab) {
       <div class="card-art${p.img ? " has-img" : ""}" style="background:${p.bg}">
         <span class="badge">${p.curKey ? T(p.curKey) : p.cur}</span>
         ${p.img ? `<img src="${p.img}" alt="${p.name}">` : `<span class="emoji">${p.emoji}</span>`}
+        ${p.lottie ? `<div class="lottie" data-src="${p.lottie}"></div>` : ""}
       </div>
       <div class="card-body">
         <div class="card-name">${p.name}</div>
       </div>
     </button>`).join("") : `<div class="empty">${T("empty")}</div>`;
+  playLotties();
+}
+
+// ================== Jonli (animatsiyali) rasmlar — Telegram gift ==================
+// Lottie kutubxonasi faqat kerak bo'lganda yuklanadi
+let lottieLib, anims = [];
+function loadLottie() {
+  return (lottieLib ||= new Promise((ok, fail) => {
+    const sc = document.createElement("script");
+    sc.src = "lib/lottie_light.min.js?v=5.12.2"; // o'z saytimizda — tashqi saytga bog'liq emas
+    sc.onload = () => ok(window.lottie);
+    sc.onerror = () => { lottieLib = null; sc.remove(); fail(); }; // keyingi safar qayta urinadi
+    document.head.appendChild(sc);
+  }));
+}
+function playLotties() {
+  anims.forEach((a) => a.destroy());
+  anims = [];
+  const boxes = grid.querySelectorAll(".lottie");
+  if (!boxes.length) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  loadLottie().then((lottie) => boxes.forEach((box) => {
+    if (!box.isConnected) return;
+    const a = lottie.loadAnimation({ container: box, renderer: "svg", loop: !still, autoplay: !still, path: box.dataset.src });
+    a.addEventListener("DOMLoaded", () => box.parentElement.classList.add("lottie-on"));
+    anims.push(a);
+  })).catch(() => { /* internet bo'lmasa emoji qoladi */ });
 }
 
 const seg = document.getElementById("seg");
