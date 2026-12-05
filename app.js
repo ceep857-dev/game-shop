@@ -205,7 +205,7 @@ document.getElementById("btnTheme").onclick = () => {
   // [tomon, chetdan, ip uzunligi, o'lcham, rang, tebranish vaqti]
   const list = [
     ["left", -18, 78, 54, RED, 3.6], ["left", 0, 330, 34, GREEN, 4.4],
-    ["right", -18, 112, 56, GREEN, 3.9], ["right", 0, 340, 32, RED, 4.8],
+    ["right", 0, 340, 32, RED, 4.8], // o'ng tepada — archa shoxi bezagi
   ];
   document.getElementById("ornaments").innerHTML = defs + list.map(([side, x, len, size, col, dur], i) =>
     `<div class="orn" style="${side}:${x}px;--len:${len}px;--size:${size}px;--dur:${dur}s;--amp:${Math.min(7, 560 / (len + size)).toFixed(1)}deg;animation-delay:${-i * 1.1}s">

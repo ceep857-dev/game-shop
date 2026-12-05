@@ -746,3 +746,16 @@ body { overflow-x: hidden; }
 .orn svg { width: 100%; height: auto; margin-top: -2px; }
 @keyframes sway { from { transform: rotate(calc(var(--amp, 7deg) * -1)); } to { transform: rotate(var(--amp, 7deg)); } }
 [data-theme="light"] .orn { filter: drop-shadow(0 8px 10px rgba(40, 70, 140, .3)); }
+
+/* ---------------- Archa shoxi — balans kartasining burchagida ---------------- */
+#viewHome { position: relative; }
+.corner-deco {
+  position: absolute; z-index: 3; top: 62px; right: -24px; width: 116px; pointer-events: none;
+  transform-origin: 60% 20%; animation: deco 5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .45));
+}
+@keyframes deco { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+[dir="rtl"] .corner-deco { right: auto; left: -26px; transform: scaleX(-1); animation: none; }
+
+.ice-head { max-width: calc(100% - 74px); } /* o'ng burchak bezak uchun bo'sh */
+[dir="rtl"] .ice-head { max-width: calc(100% - 74px); }
