@@ -191,7 +191,7 @@ svg { display: block; }
 .btn-aurora:active, .btn-ghost:active, .icon-btn:active, .q-item:active, .card:active, .dock-item:active { transform: scale(.95); }
 
 /* ---------------- Tezkor ---------------- */
-.quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 22px 0 24px; }
+.quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 22px 0 24px; }
 .q-item { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; transition: transform .2s; }
 .q-ico {
   width: 60px; height: 60px; border-radius: 22px; display: grid; place-items: center; font-size: 26px;
