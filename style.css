@@ -575,3 +575,23 @@ body.sheet-open .sheet { transform: translate(-50%, 0); }
 .chev { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 [dir="rtl"] .chev { transform: scaleX(-1); }
 @media (max-width: 360px) { .pr-side { font-size: 48px; } .pr-left { left: 10px; } .pr-right { right: 10px; } }
+
+/* ---------------- Ijtimoiy tarmoqlar ---------------- */
+.socials { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.soc {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+  padding: 14px; border-radius: 22px; text-align: start; color: #fff; transition: transform .15s;
+  box-shadow: var(--shadow); border: 1px solid rgba(255, 255, 255, .25);
+}
+.soc::after { /* qor qopqog'i */
+  content: ""; position: absolute; left: -2px; right: -2px; top: -2px; height: 11px;
+  background: radial-gradient(ellipse 9px 6px at 50% 0, #fff 98%, transparent) 0 3px / 20px 11px repeat-x, linear-gradient(#fff, #fff) top / 100% 4px no-repeat;
+  opacity: .9;
+}
+.soc:active { transform: scale(.96); }
+.soc-tg { background: linear-gradient(145deg, #3ec0ff, #1d8fe0 55%, #145fb0); }
+.soc-ig { background: linear-gradient(145deg, #ffb347 0%, #fd5949 35%, #d6249f 65%, #6a3cf0 100%); }
+.soc-ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(255, 255, 255, .2); backdrop-filter: blur(6px); }
+.soc-ico svg { width: 24px; height: 24px; fill: #fff; }
+.soc-txt b { display: block; font-size: 15px; font-weight: 800; }
+.soc-txt small { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; opacity: .85; }

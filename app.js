@@ -404,6 +404,21 @@ langGrid.addEventListener("click", (e) => {
 })();
 
 // ================== Profil ==================
+// Ijtimoiy tarmoq manzillari — shu yerga yoziladi. Bo'sh bo'lsa «Tez orada» chiqadi.
+const SOCIAL = {
+  telegram: "",   // masalan: "https://t.me/xpcoin_uz"
+  instagram: "",  // masalan: "https://instagram.com/xpcoin.uz"
+};
+document.querySelector(".socials").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-soc]");
+  if (!b) return;
+  haptic();
+  const url = SOCIAL[b.dataset.soc];
+  if (!url) return toast(T("soonT"));
+  if (url.startsWith("https://t.me/") && tg?.openTelegramLink) tg.openTelegramLink(url);
+  else if (tg?.openLink) tg.openLink(url);
+  else window.open(url, "_blank");
+});
 document.getElementById("prId").onclick = async () => {
   const id = tg?.initDataUnsafe?.user?.id;
   if (!id) return;

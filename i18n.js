@@ -276,3 +276,29 @@ const PR_TXT = {
   ko: ["완료된 주문", "서비스", "친구 초대", "친구를 초대하고 친구의 결제마다 보너스를 받으세요", "고객 지원", "법적 문서", "공개 약관", "개인정보 처리방침", "복사됨 ✓"],
 };
 for (const [lang, arr] of Object.entries(PR_TXT)) PR_KEYS.forEach((k, i) => (I18N[lang][k] = arr[i]));
+
+// ---------- Ijtimoiy tarmoqlar ----------
+// Tartib: social, tgCh, tgSub, igSub
+const SOC_TXT = {
+  uz: ["Ijtimoiy tarmoqlar", "Telegram kanal", "Yangiliklar va aksiyalar", "Bizni kuzatib boring"],
+  oz: ["Ижтимоий тармоқлар", "Telegram канал", "Янгиликлар ва акциялар", "Бизни кузатиб боринг"],
+  ru: ["Соцсети", "Telegram-канал", "Новости и акции", "Подписывайтесь на нас"],
+  en: ["Social media", "Telegram channel", "News and deals", "Follow us"],
+  kk: ["Әлеуметтік желілер", "Telegram арна", "Жаңалықтар мен акциялар", "Бізге жазылыңыз"],
+  ky: ["Социалдык тармактар", "Telegram канал", "Жаңылыктар жана акциялар", "Бизге жазылыңыз"],
+  tg: ["Шабакаҳои иҷтимоӣ", "Канали Telegram", "Хабарҳо ва аксияҳо", "Моро пайгирӣ кунед"],
+  tk: ["Sosial ulgamlar", "Telegram kanal", "Täzelikler we aksiýalar", "Bizi yzarlaň"],
+  az: ["Sosial şəbəkələr", "Telegram kanal", "Xəbərlər və aksiyalar", "Bizi izləyin"],
+  tr: ["Sosyal medya", "Telegram kanalı", "Haberler ve kampanyalar", "Bizi takip edin"],
+  ar: ["التواصل الاجتماعي", "قناة تيليجرام", "الأخبار والعروض", "تابعنا"],
+  fa: ["شبکه‌های اجتماعی", "کانال تلگرام", "اخبار و تخفیف‌ها", "ما را دنبال کنید"],
+  hi: ["सोशल मीडिया", "Telegram चैनल", "खबरें और ऑफ़र", "हमें फ़ॉलो करें"],
+  zh: ["社交媒体", "Telegram 频道", "新闻和优惠", "关注我们"],
+  es: ["Redes sociales", "Canal de Telegram", "Noticias y ofertas", "Síguenos"],
+  fr: ["Réseaux sociaux", "Chaîne Telegram", "Actus et promos", "Suivez-nous"],
+  de: ["Soziale Medien", "Telegram-Kanal", "News und Angebote", "Folge uns"],
+  pt: ["Redes sociais", "Canal do Telegram", "Novidades e promoções", "Siga-nos"],
+  id: ["Media sosial", "Kanal Telegram", "Berita dan promo", "Ikuti kami"],
+  ko: ["소셜 미디어", "텔레그램 채널", "소식과 이벤트", "팔로우하세요"],
+};
+for (const [lang, arr] of Object.entries(SOC_TXT)) ["social", "tgCh", "tgSub", "igSub"].forEach((k, i) => (I18N[lang][k] = arr[i]));
