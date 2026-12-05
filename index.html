@@ -7,7 +7,7 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=39">
+  <link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
   <!-- Ochilish animatsiyasi (2 soniya) -->
@@ -60,7 +60,7 @@
     </header>
 
     <!-- Archa shoxi bezagi (karta burchagida) -->
-    <img class="corner-deco" src="img/branch.svg?v=39" alt="" aria-hidden="true">
+    <img class="corner-deco" src="img/branch.svg?v=40" alt="" aria-hidden="true">
     <!-- Muz karta: balans -->
     <section class="ice-card" id="iceCard">
       <div class="ice-shine"></div>
@@ -81,8 +81,11 @@
 
     <!-- Bo'lim sarlavhasi: nomi, boshqa bo'limga o'tish, ko'rinish -->
     <section class="cat-head">
-      <h3 id="catTitle" data-i18n="services">Xizmatlar</h3>
-      <button class="cat-pill glass" id="catPill"><span id="catPillText" data-i18n="games">O'yinlar</span></button>
+      <h3 id="catTitle" data-i18n="shop">Do'kon</h3>
+      <div class="cat-pills" id="catPills">
+        <button class="cat-pill glass on" data-tab="games"><span data-i18n="games">O'yinlar</span></button>
+        <button class="cat-pill glass" data-tab="services"><span data-i18n="services">Xizmatlar</span></button>
+      </div>
       <div class="view-toggle glass" id="viewToggle">
         <button class="vt on" data-v="grid" aria-label="Katak"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button>
         <button class="vt" data-v="list" aria-label="Ro'yxat"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
@@ -304,7 +307,7 @@
     <div class="lang-grid" id="langGrid"></div>
   </div>
 
-  <script src="i18n.js?v=39"></script>
-  <script src="app.js?v=39"></script>
+  <script src="i18n.js?v=40"></script>
+  <script src="app.js?v=40"></script>
 </body>
 </html>

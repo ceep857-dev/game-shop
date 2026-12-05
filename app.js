@@ -270,16 +270,15 @@ document.getElementById("btnTheme").onclick = () => {
 })();
 
 // ================== Bo'limlar va kartalar ==================
-// "services" — xizmatlar + o'yinlar (asosiy ko'rinish), "games" — faqat o'yinlar
+// "games" — o'yinlar, "services" — Telegram Premium, Stars, Gifts, Steam
 const grid = document.getElementById("grid");
 const HOT = [1, 3, 102]; // 🔥HOT belgisi
-let currentTab = "services";
+let currentTab = "games";
 let viewMode = localStorage.getItem("viewMode") === "list" ? "list" : "grid";
 function render(tab) {
   currentTab = tab;
-  const list = tab === "services" ? [...PRODUCTS.services, ...PRODUCTS.games] : PRODUCTS.games;
-  document.getElementById("catTitle").textContent = T(tab);
-  document.getElementById("catPillText").textContent = T(tab === "services" ? "games" : "services");
+  const list = PRODUCTS[tab];
+  document.querySelectorAll("#catPills .cat-pill").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
   grid.classList.toggle("list", viewMode === "list");
   const chev = `<svg class="row-chev" viewBox="0 0 24 24"><path d="${document.documentElement.dir === "rtl" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"}"/></svg>`;
   grid.innerHTML = list.map((p, i) => `
@@ -322,11 +321,12 @@ function playLotties() {
   })).catch(() => { /* internet bo'lmasa emoji qoladi */ });
 }
 
-// «O'yinlar» / «Xizmatlar» tugmasi — bo'limni almashtiradi
-document.getElementById("catPill").onclick = () => {
+// «O'yinlar» / «Xizmatlar» tugmalari — bo'limni almashtiradi
+document.querySelectorAll("#catPills .cat-pill").forEach((b) => (b.onclick = () => {
+  if (b.dataset.tab === currentTab) return;
   tg?.HapticFeedback?.selectionChanged?.();
-  render(currentTab === "services" ? "games" : "services");
-};
+  render(b.dataset.tab);
+}));
 // Katak / ro'yxat ko'rinishi
 const vtBtns = document.querySelectorAll("#viewToggle .vt");
 function setView(v) {
