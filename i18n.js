@@ -1,11 +1,8 @@
 // Mini App matnlari — 20 til. Botdagi tillar bilan bir xil kodlar (locales.py).
 // Matn topilmasa avval inglizcha, keyin o'zbekcha ko'rsatiladi.
 const LANGS = [
-  ["uz", "🇺🇿", "O'zbekcha"], ["oz", "🇺🇿", "Ўзбекча"], ["ru", "🇷🇺", "Русский"], ["en", "🇬🇧", "English"],
-  ["kk", "🇰🇿", "Қазақша"], ["ky", "🇰🇬", "Кыргызча"], ["tg", "🇹🇯", "Тоҷикӣ"], ["tk", "🇹🇲", "Türkmençe"],
-  ["az", "🇦🇿", "Azərbaycanca"], ["tr", "🇹🇷", "Türkçe"], ["ar", "🇸🇦", "العربية"], ["fa", "🇮🇷", "فارسی"],
-  ["hi", "🇮🇳", "हिन्दी"], ["zh", "🇨🇳", "中文"], ["es", "🇪🇸", "Español"], ["fr", "🇫🇷", "Français"],
-  ["de", "🇩🇪", "Deutsch"], ["pt", "🇧🇷", "Português"], ["id", "🇮🇩", "Indonesia"], ["ko", "🇰🇷", "한국어"],
+  ["uz", "🇺🇿", "O'zbekcha"], ["oz", "🇺🇿", "Ўзбекча"], ["en", "🇬🇧", "English"], ["ru", "🇷🇺", "Русский"],
+  ["ky", "🇰🇬", "Кыргызча"], ["tr", "🇹🇷", "Türkçe"], ["kk", "🇰🇿", "Қазақша"],
 ];
 const RTL = ["ar", "fa"];
 
