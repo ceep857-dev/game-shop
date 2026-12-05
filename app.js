@@ -20,8 +20,6 @@ const PRODUCTS = {
     { id: 11, name: "Call of Duty Mobile", cur: "CP", emoji: "🎖️", img: "img/codm.jpg?v=2", bg: "linear-gradient(150deg,#ffd27a,#9a6a2a 55%,#1a1408)" },
     { id: 12, name: "eFootball", cur: "Coins", emoji: "🥅", img: "img/efootball.jpg?v=1", bg: "linear-gradient(150deg,#8fb6ff,#2a49b8 55%,#0a1440)" },
     { id: 13, name: "Asphalt Legends Unite", cur: "Tokens", emoji: "🏎️", img: "img/asphalt.jpg?v=1", bg: "linear-gradient(150deg,#ffb27a,#e0482a 55%,#2a0a10)" },
-    { id: 14, name: "Football Master 2", cur: "Gems", emoji: "🏆", img: "img/fm2.jpg?v=1", bg: "linear-gradient(150deg,#fff3a0,#e0a020 55%,#3a2a05)" },
-    { id: 15, name: "Dream League Soccer 2027", cur: "Coins", emoji: "👟", img: "img/dls.jpg?v=2", bg: "linear-gradient(150deg,#a0f0ff,#1a8ab8 55%,#062a40)" },
   ],
   services: [
     { id: 101, name: "Telegram Premium", cur: "1–12 oy", curKey: "months", from: 55000, packs: 3, emoji: "💎", img: "img/premium.jpg?v=2", bg: "linear-gradient(150deg,#c7b2ff,#7c3aed 55%,#2a0f63)" },
