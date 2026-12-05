@@ -222,3 +222,30 @@ const BAL_TXT = {
   ko: ["잔액 충전", "편한 방법을 선택하세요", "충전 금액", "은행 카드", "Uzcard·Humo 카드", "카드로 결제", "수수료", "즉시", "앱으로 결제", "앱에서 승인하면 바로 충전됩니다", "해외 결제", "해외 카드 및 기타 방법", "곧 출시", "곧 제공됩니다 ❄️"],
 };
 for (const [lang, arr] of Object.entries(BAL_TXT)) BAL_KEYS.forEach((k, i) => (I18N[lang][k] = arr[i]));
+
+// ---------- Tarix: buyurtmalar ----------
+// Tartib: ord, ordSearch, fAll, fPend, fDone, fCanc, noOrd, noOrdSub, nf
+const ORD_KEYS = ["ord", "ordSearch", "fAll", "fPend", "fDone", "fCanc", "noOrd", "noOrdSub", "nf"];
+const ORD_TXT = {
+  uz: ["Buyurtmalar", "Buyurtma ID yoki o'yin bo'yicha qidirish...", "Hammasi", "Kutilmoqda", "Muvaffaqiyatli", "Bekor qilingan", "Buyurtmalar yo'q", "Birinchi buyurtmangiz shu yerda ko'rinadi.", "Hech narsa topilmadi"],
+  oz: ["Буюртмалар", "Буюртма ID ёки ўйин бўйича қидириш...", "Ҳаммаси", "Кутилмоқда", "Муваффақиятли", "Бекор қилинган", "Буюртмалар йўқ", "Биринчи буюртмангиз шу ерда кўринади.", "Ҳеч нарса топилмади"],
+  ru: ["Заказы", "Поиск по ID заказа или игре...", "Все", "В ожидании", "Успешно", "Отменён", "Заказов нет", "Здесь появится ваш первый заказ.", "Ничего не найдено"],
+  en: ["Orders", "Search by order ID or game...", "All", "Pending", "Completed", "Cancelled", "No orders yet", "Your first order will appear here.", "Nothing found"],
+  kk: ["Тапсырыстар", "Тапсырыс ID немесе ойын бойынша іздеу...", "Барлығы", "Күтуде", "Сәтті", "Бас тартылды", "Тапсырыс жоқ", "Алғашқы тапсырысыңыз осында көрінеді.", "Ештеңе табылмады"],
+  ky: ["Буйрутмалар", "Буйрутма ID же оюн боюнча издөө...", "Баары", "Күтүүдө", "Ийгиликтүү", "Жокко чыгарылды", "Буйрутмалар жок", "Биринчи буйрутмаңыз ушул жерде көрүнөт.", "Эч нерсе табылган жок"],
+  tg: ["Фармоишҳо", "Ҷустуҷӯ аз рӯи ID ё бозӣ...", "Ҳама", "Дар интизор", "Бомуваффақият", "Бекор шуд", "Фармоиш нест", "Фармоиши аввалини шумо дар ин ҷо пайдо мешавад.", "Чизе ёфт нашуд"],
+  tk: ["Sargytlar", "Sargyt ID ýa-da oýun boýunça gözle...", "Hemmesi", "Garaşylýar", "Üstünlikli", "Ýatyryldy", "Sargyt ýok", "Ilkinji sargydyňyz şu ýerde görüner.", "Hiç zat tapylmady"],
+  az: ["Sifarişlər", "Sifariş ID və ya oyun üzrə axtar...", "Hamısı", "Gözləmədə", "Uğurlu", "Ləğv edilib", "Sifariş yoxdur", "İlk sifarişiniz burada görünəcək.", "Heç nə tapılmadı"],
+  tr: ["Siparişler", "Sipariş ID veya oyuna göre ara...", "Tümü", "Bekliyor", "Başarılı", "İptal edildi", "Henüz sipariş yok", "İlk siparişiniz burada görünecek.", "Hiçbir şey bulunamadı"],
+  ar: ["الطلبات", "ابحث برقم الطلب أو اسم اللعبة...", "الكل", "قيد الانتظار", "مكتمل", "ملغى", "لا توجد طلبات", "سيظهر طلبك الأول هنا.", "لم يتم العثور على شيء"],
+  fa: ["سفارش‌ها", "جستجو با شناسه سفارش یا بازی...", "همه", "در انتظار", "موفق", "لغو شده", "سفارشی وجود ندارد", "اولین سفارش شما اینجا نمایش داده می‌شود.", "چیزی پیدا نشد"],
+  hi: ["ऑर्डर", "ऑर्डर ID या गेम से खोजें...", "सभी", "लंबित", "सफल", "रद्द", "अभी कोई ऑर्डर नहीं", "आपका पहला ऑर्डर यहाँ दिखेगा।", "कुछ नहीं मिला"],
+  zh: ["订单", "按订单号或游戏搜索...", "全部", "待处理", "已完成", "已取消", "暂无订单", "您的第一笔订单将显示在这里。", "未找到结果"],
+  es: ["Pedidos", "Buscar por ID de pedido o juego...", "Todos", "Pendiente", "Completado", "Cancelado", "Aún no hay pedidos", "Tu primer pedido aparecerá aquí.", "No se encontró nada"],
+  fr: ["Commandes", "Rechercher par ID ou par jeu...", "Toutes", "En attente", "Réussie", "Annulée", "Aucune commande", "Votre première commande apparaîtra ici.", "Aucun résultat"],
+  de: ["Bestellungen", "Nach Bestell-ID oder Spiel suchen...", "Alle", "Ausstehend", "Erfolgreich", "Storniert", "Noch keine Bestellungen", "Deine erste Bestellung erscheint hier.", "Nichts gefunden"],
+  pt: ["Pedidos", "Buscar por ID do pedido ou jogo...", "Todos", "Pendente", "Concluído", "Cancelado", "Nenhum pedido ainda", "Seu primeiro pedido aparecerá aqui.", "Nada encontrado"],
+  id: ["Pesanan", "Cari ID pesanan atau game...", "Semua", "Menunggu", "Berhasil", "Dibatalkan", "Belum ada pesanan", "Pesanan pertamamu akan muncul di sini.", "Tidak ada hasil"],
+  ko: ["주문 내역", "주문 ID 또는 게임으로 검색...", "전체", "대기 중", "완료", "취소됨", "주문 내역이 없습니다", "첫 주문이 여기에 표시됩니다.", "검색 결과가 없습니다"],
+};
+for (const [lang, arr] of Object.entries(ORD_TXT)) ORD_KEYS.forEach((k, i) => (I18N[lang][k] = arr[i]));

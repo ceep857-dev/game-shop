@@ -7,7 +7,7 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
   <!-- Fon: qutb shafag'i, yulduzlar, tog'lar, qor -->
@@ -171,6 +171,21 @@
       </div>
     </section>
    </div>
+   <!-- ================= Tarix: buyurtmalar ================= -->
+   <div class="view" id="viewHist" hidden>
+    <header class="bal-top"><h2 class="page-h" data-i18n="ord">Buyurtmalar</h2></header>
+    <label class="search glass">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+      <input id="ordSearch" type="search" autocomplete="off" data-i18n-ph="ordSearch" placeholder="Buyurtma ID yoki o'yin bo'yicha qidirish...">
+    </label>
+    <div class="filters" id="ordFilters">
+      <button class="on" data-f="all" data-i18n="fAll">Hammasi</button>
+      <button data-f="pending" data-i18n="fPend">Kutilmoqda</button>
+      <button data-f="done" data-i18n="fDone">Muvaffaqiyatli</button>
+      <button data-f="cancelled" data-i18n="fCanc">Bekor qilingan</button>
+    </div>
+    <div class="ord-list" id="ordList"></div>
+   </div>
   </main>
 
   <!-- Pastki menyu -->
@@ -204,7 +219,7 @@
     <div class="lang-grid" id="langGrid"></div>
   </div>
 
-  <script src="i18n.js?v=18"></script>
-  <script src="app.js?v=18"></script>
+  <script src="i18n.js?v=19"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>

@@ -476,3 +476,53 @@ body.sheet-open .sheet { transform: translate(-50%, 0); }
   opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* =========================================================
+   Tarix: buyurtmalar
+   ========================================================= */
+.page-h { font-size: 24px !important; }
+.search { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; border-radius: 18px; box-shadow: var(--shadow); }
+.search svg { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+.search input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: 0; color: var(--text); font: inherit; font-size: 14.5px; font-weight: 600; }
+.search input::placeholder { color: var(--muted); }
+.search input::-webkit-search-cancel-button { filter: grayscale(1); }
+.search:focus-within { border-color: rgba(70, 184, 255, .6); }
+.filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 14px -16px 0; padding: 4px 16px 8px; }
+.filters::-webkit-scrollbar { display: none; }
+.filters button {
+  flex-shrink: 0; height: 42px; padding: 0 18px; border-radius: 99px; font-weight: 800; font-size: 14px;
+  background: var(--glass); border: 1px solid var(--stroke); color: var(--muted); transition: transform .15s, color .2s;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.filters button.on { color: #04122a; background: var(--aurora); border-color: transparent; box-shadow: 0 8px 20px -8px rgba(70, 184, 255, .8); }
+.filters button:active { transform: scale(.95); }
+
+.ord-empty { text-align: center; padding: 70px 20px 40px; animation: viewIn .4s ease-out; }
+.ord-empty-ico {
+  width: 86px; height: 86px; margin: 0 auto 18px; border-radius: 28px; display: grid; place-items: center; position: relative;
+  background: var(--glass); border: 1px solid var(--stroke-2); box-shadow: var(--shadow), 0 0 40px -10px rgba(70, 184, 255, .5);
+  animation: float 4s ease-in-out infinite;
+}
+.ord-empty-ico::before { /* qor qopqog'i */
+  content: ""; position: absolute; left: 8px; right: 8px; top: -4px; height: 10px; border-radius: 6px 6px 0 0;
+  background: radial-gradient(ellipse 8px 6px at 50% 0, #fff 98%, transparent) 0 3px / 18px 10px repeat-x, linear-gradient(#fff, #fff) top / 100% 4px no-repeat;
+}
+.ord-empty-ico svg { width: 38px; height: 38px; fill: none; stroke: var(--ice); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 8px rgba(70, 184, 255, .6)); }
+.ord-empty h4 { font-family: "Unbounded"; font-weight: 700; font-size: 17px; }
+.ord-empty p { margin: 8px auto 0; max-width: 240px; color: var(--muted); font-size: 14px; font-weight: 600; line-height: 1.45; }
+
+.ord-list { display: grid; gap: 10px; margin-top: 6px; }
+.ord {
+  display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 20px;
+  background: var(--glass); border: 1px solid var(--stroke); box-shadow: var(--shadow); animation: rise .4s both;
+}
+.ord img, .ord .ord-emo { width: 52px; height: 52px; border-radius: 14px; object-fit: cover; flex-shrink: 0; display: grid; place-items: center; font-size: 26px; }
+.ord-main { flex: 1; min-width: 0; }
+.ord-main b { display: block; font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ord-main small { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 3px; }
+.ord-side { text-align: end; flex-shrink: 0; }
+.ord-side b { display: block; font-size: 13.5px; font-weight: 800; }
+.st { display: inline-block; margin-top: 5px; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 99px; }
+.st-pending { color: #ffb547; background: rgba(255, 181, 71, .14); }
+.st-done { color: var(--mint); background: rgba(62, 242, 196, .14); }
+.st-cancelled { color: #ff6b81; background: rgba(255, 107, 129, .14); }

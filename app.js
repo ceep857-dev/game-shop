@@ -58,12 +58,13 @@ function applyLang(code) {
   html.lang = code;
   html.dir = RTL.includes(code) ? "rtl" : "ltr";
   document.querySelectorAll("[data-i18n]").forEach((el) => (el.innerHTML = T(el.dataset.i18n)));
+  document.querySelectorAll("[data-i18n-ph]").forEach((el) => (el.placeholder = T(el.dataset.i18nPh)));
   const h = new Date().getHours();
   document.querySelector(".hello").textContent = T(h < 5 ? "gn" : h < 12 ? "gm" : h < 18 ? "gd" : "ge") + " ❄️";
   const l = LANGS.find((x) => x[0] === code);
   document.getElementById("langFlag").textContent = l[1];
   document.getElementById("langCode").textContent = code.toUpperCase();
-  if (typeof renderSlides === "function") { renderSlides(); render(currentTab); renderLangGrid(); }
+  if (typeof renderSlides === "function") { renderSlides(); render(currentTab); renderLangGrid(); renderOrders(); }
 }
 
 // ================== Foydalanuvchi ==================
@@ -273,8 +274,8 @@ function toast(text) {
 }
 
 // ================== Sahifalar va pastki menyu ==================
-// 0 — Asosiy, 1 — Balans. Tarix va Profil keyingi bosqichda.
-const VIEWS = [document.getElementById("viewHome"), document.getElementById("viewBal")];
+// 0 — Asosiy, 1 — Balans, 2 — Tarix. Profil keyingi bosqichda.
+const VIEWS = ["viewHome", "viewBal", "viewHist"].map((id) => document.getElementById(id));
 const dock = document.getElementById("dock");
 const glow = document.getElementById("dockGlow");
 const dockItems = [...dock.querySelectorAll(".dock-item")];
@@ -301,6 +302,52 @@ dockItems.forEach((b, i) => {
 });
 document.getElementById("btnTopup").onclick = () => { haptic(); show(1); };
 document.getElementById("btnBack").onclick = () => { haptic(); show(0); };
+document.getElementById("btnHistory").onclick = () => { haptic(); show(2); };
+
+// ================== Tarix: buyurtmalar ==================
+// Buyurtmalar keyin botdan (server orqali) keladi. Har biri:
+// { id: 1024, game: 1, title: "60 UC", price: 13000, status: "pending" | "done" | "cancelled", date: "2026-12-05T10:30" }
+let ORDERS = [];
+let ordFilter = "all";
+const ordList = document.getElementById("ordList");
+const ordSearch = document.getElementById("ordSearch");
+const ST_KEY = { pending: "fPend", done: "fDone", cancelled: "fCanc" };
+const BOX_SVG = `<svg viewBox="0 0 24 24"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9.2M7.8 5.1l8.4 4.7"/></svg>`;
+function renderOrders() {
+  const q = ordSearch.value.trim().toLowerCase();
+  const all = PRODUCTS.games.concat(PRODUCTS.services);
+  const list = ORDERS.filter((o) => {
+    const g = all.find((p) => p.id === o.game);
+    return (ordFilter === "all" || o.status === ordFilter) &&
+      (!q || String(o.id).includes(q.replace("#", "")) || (g && g.name.toLowerCase().includes(q)));
+  });
+  if (!list.length) {
+    const none = !ORDERS.length;
+    ordList.innerHTML = `<div class="ord-empty"><div class="ord-empty-ico">${BOX_SVG}</div>
+      <h4>${T(none ? "noOrd" : "nf")}</h4>${none ? `<p>${T("noOrdSub")}</p>` : ""}</div>`;
+    return;
+  }
+  ordList.innerHTML = list.map((o, i) => {
+    const g = all.find((p) => p.id === o.game) || {};
+    const t = new Date(o.date), p2 = (n) => String(n).padStart(2, "0");
+    const d = `${p2(t.getDate())}.${p2(t.getMonth() + 1)}.${t.getFullYear()} ${p2(t.getHours())}:${p2(t.getMinutes())}`;
+    return `<div class="ord" style="animation-delay:${i * 50}ms">
+      ${g.img ? `<img src="${g.img}" alt="">` : `<span class="ord-emo" style="background:${g.bg}">${g.emoji || "🎮"}</span>`}
+      <div class="ord-main"><b>${g.name || ""} · ${o.title}</b><small>#${o.id} · ${d}</small></div>
+      <div class="ord-side"><b>${fmt(o.price)} ${T("sum")}</b><span class="st st-${o.status}">${T(ST_KEY[o.status])}</span></div>
+    </div>`;
+  }).join("");
+}
+ordSearch.addEventListener("input", renderOrders);
+document.getElementById("ordFilters").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  tg?.HapticFeedback?.selectionChanged?.();
+  ordFilter = b.dataset.f;
+  document.querySelectorAll("#ordFilters button").forEach((x) => x.classList.toggle("on", x === b));
+  b.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" });
+  renderOrders();
+});
 
 // ================== Balansni to'ldirish ==================
 const amtIn = document.getElementById("amtIn");
