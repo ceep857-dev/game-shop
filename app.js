@@ -7,7 +7,7 @@ const haptic = (type = "light") => tg?.HapticFeedback?.impactOccurred?.(type);
 // img: o'z rasmingiz bo'lsa "img/pubg.jpg" kabi yo'l yozing — bo'lmasa emoji + gradient
 const PRODUCTS = {
   games: [
-    { id: 1, name: "PUBG Mobile", cur: "UC", from: 13000, packs: 4, emoji: "🪖", bg: "linear-gradient(150deg,#ffcf7a,#e0812a 55%,#6b3210)" },
+    { id: 1, name: "PUBG Mobile", cur: "UC", from: 13000, packs: 4, emoji: "🪖", img: "img/pubg.png", bg: "linear-gradient(150deg,#ffcf7a,#e0812a 55%,#6b3210)" },
     { id: 2, name: "Free Fire", cur: "Olmos", from: 13000, packs: 4, emoji: "🔥", bg: "linear-gradient(150deg,#ff9a6b,#e5374a 55%,#5b0f2a)" },
     { id: 3, name: "Mobile Legends", cur: "Olmos", from: 20000, packs: 4, emoji: "⚔️", bg: "linear-gradient(150deg,#8fd3ff,#4a6cf7 55%,#231d6b)" },
     { id: 4, name: "Clash of Clans", cur: "Gems", from: 15000, packs: 5, emoji: "🏰", bg: "linear-gradient(150deg,#b5f07a,#38b26a 55%,#11452f)" },
@@ -196,16 +196,12 @@ function render(tab) {
   const list = PRODUCTS[tab];
   grid.innerHTML = list.length ? list.map((p, i) => `
     <button class="card" data-id="${p.id}" style="animation-delay:${i * 60}ms">
-      <div class="card-art" style="background:${p.bg}">
+      <div class="card-art${p.img ? " has-img" : ""}" style="background:${p.bg}">
         <span class="badge">${p.cur}</span>
-        ${p.img ? `<img src="${p.img}" alt="">` : `<span class="emoji">${p.emoji}</span>`}
+        ${p.img ? `<img src="${p.img}" alt="${p.name}">` : `<span class="emoji">${p.emoji}</span>`}
       </div>
       <div class="card-body">
         <div class="card-name">${p.name}</div>
-        <div class="card-meta">
-          <span class="card-price"><b>${fmt(p.from)}</b> so'mdan</span>
-          <span class="fast">⚡2–3 daq</span>
-        </div>
       </div>
     </button>`).join("") : `<div class="empty">Hozircha mahsulot yo'q</div>`;
 }
@@ -221,11 +217,10 @@ seg.querySelectorAll(".seg-btn").forEach((b) => {
   };
 });
 
+// Kartani bosganda hozircha hech narsa ochilmaydi — keyingi bosqichda paketlar sahifasi ulanadi
 grid.addEventListener("click", (e) => {
   if (!e.target.closest(".card")) return;
-  haptic("medium");
-  const msg = "Paketlar sahifasi keyingi bosqichda qo'shiladi";
-  tg?.showAlert ? tg.showAlert(msg) : alert(msg);
+  haptic("light");
 });
 
 // ================== Pastki menyu ==================
