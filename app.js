@@ -447,8 +447,8 @@ langGrid.addEventListener("click", (e) => {
 // ================== Profil ==================
 // Ijtimoiy tarmoq manzillari — shu yerga yoziladi. Bo'sh bo'lsa «Tez orada» chiqadi.
 const SOCIAL = {
-  telegram: "",   // masalan: "https://t.me/xpcoin_uz"
-  instagram: "",  // masalan: "https://instagram.com/xpcoin.uz"
+  telegram: "https://t.me/xpcoinuz",
+  instagram: "https://www.instagram.com/xpcoin.uz/",
 };
 document.querySelector(".socials").addEventListener("click", (e) => {
   const b = e.target.closest("[data-soc]");
