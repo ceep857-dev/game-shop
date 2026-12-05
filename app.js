@@ -32,16 +32,6 @@ const PRODUCTS = {
   ],
 };
 
-const SLIDES = [
-  // qiymat i18n.js dagi kalit bo'lsa tarjima qilinadi, bo'lmasa o'zicha yoziladi
-  { tag: "s1t", title: "s1h", text: "s1p", btn: "s1b", art: "flake",
-    bg: "radial-gradient(120% 120% at 85% 20%,#7a5cff 0%,#3a2a9a 40%,#101446 100%)" },
-  { tag: "💎 Premium", title: "Telegram<br>Premium", text: "s2p", btn: "s2b", art: "gift",
-    bg: "radial-gradient(120% 120% at 85% 20%,#2fd6c0 0%,#1a6f9a 45%,#0b2244 100%)" },
-  { tag: "s3t", title: "s3h", text: "s3p", btn: "s3b", art: "gem",
-    bg: "radial-gradient(120% 120% at 85% 20%,#ff6fb5 0%,#a0307e 45%,#2b0f3f 100%)" },
-];
-
 const fmt = (n) => n.toLocaleString("ru-RU").replace(/,/g, " ");
 
 // ================== Til ==================
@@ -62,11 +52,13 @@ function applyLang(code) {
   document.querySelectorAll("[data-i18n]").forEach((el) => (el.innerHTML = T(el.dataset.i18n)));
   document.querySelectorAll("[data-i18n-ph]").forEach((el) => (el.placeholder = T(el.dataset.i18nPh)));
   const h = new Date().getHours();
-  document.querySelector(".hello").textContent = T(h < 5 ? "gn" : h < 12 ? "gm" : h < 18 ? "gd" : "ge") + " ❄️";
+  // Telegram ichida — foydalanuvchi ID raqami, brauzerda — salomlashish
+  const uid = tg?.initDataUnsafe?.user?.id;
+  document.querySelector(".hello").textContent = uid ? "ID: " + uid : T(h < 5 ? "gn" : h < 12 ? "gm" : h < 18 ? "gd" : "ge") + " ❄️";
   const l = LANGS.find((x) => x[0] === code);
   document.getElementById("langFlag").textContent = l[1];
   document.getElementById("langCode").textContent = code.toUpperCase();
-  if (typeof renderSlides === "function") { renderSlides(); render(currentTab); renderLangGrid(); renderOrders(); renderPP(); }
+  render(currentTab); renderLangGrid(); renderOrders(); renderPP();
 }
 
 // ================== Foydalanuvchi ==================
@@ -225,89 +217,30 @@ document.getElementById("btnTheme").onclick = () => {
   card.addEventListener("touchend", () => (card.style.transform = ""));
 })();
 
-// ================== Slayder ==================
-const ART = {
-  flake: `<svg class="slide-art" viewBox="0 0 120 120"><g class="float"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9d8ff"/></linearGradient></defs>
-    <g stroke="url(#fg)" stroke-width="5" stroke-linecap="round" fill="none">
-      <path d="M60 10v100M17 35l86 50M17 85l86-50"/>
-      <path d="M60 26l-10-10M60 26l10-10M60 94l-10 10M60 94l10 10M31 43l-14 1M31 43l-6-13M89 77l14-1M89 77l6 13M31 77l-6 13M31 77l-14-1M89 43l6-13M89 43l14 1"/>
-    </g><circle cx="60" cy="60" r="9" fill="#fff"/></g></svg>`,
-  gift: `<svg class="slide-art" viewBox="0 0 120 120"><g class="float">
-    <rect x="22" y="50" width="76" height="56" rx="8" fill="#ffffff" opacity=".95"/>
-    <rect x="16" y="38" width="88" height="20" rx="6" fill="#e9f4ff"/>
-    <rect x="53" y="38" width="14" height="68" fill="#3ef2c4"/>
-    <path d="M60 38c-8-18-30-18-26-4 3 8 18 6 26 4zM60 38c8-18 30-18 26-4-3 8-18 6-26 4z" fill="#46b8ff"/>
-    <circle cx="96" cy="26" r="4" fill="#fff"/><circle cx="20" cy="20" r="2.5" fill="#fff"/></g></svg>`,
-  gem: `<svg class="slide-art" viewBox="0 0 120 120"><g class="float"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#9fe8ff"/><stop offset="1" stop-color="#5a3bd6"/></linearGradient></defs>
-    <polygon points="34,30 86,30 108,56 60,108 12,56" fill="url(#gg)"/>
-    <path d="M12 56h96M34 30l14 26 12 52 12-52 14-26M48 56l12-26 12 26" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
-    <circle cx="98" cy="20" r="3" fill="#fff"/><circle cx="18" cy="96" r="2" fill="#fff"/></g></svg>`,
-};
-const FROST = `<svg class="slide-frost" viewBox="0 0 400 46" preserveAspectRatio="none"><path d="M0 30 Q50 14 100 26 T200 22 T300 28 T400 20 V46 H0Z" fill="rgba(255,255,255,.18)"/><path d="M0 40 Q70 28 150 38 T300 34 T400 36 V46 H0Z" fill="rgba(255,255,255,.28)"/></svg>`;
-
-const slidesEl = document.getElementById("slides");
-const dotsEl = document.getElementById("dots");
-let cur = 0;
-function renderSlides() {
-  slidesEl.innerHTML = SLIDES.map((s) => `
-  <article class="slide" style="background:${s.bg}">
-    ${ART[s.art]}${FROST}
-    <span class="slide-tag">${txt(s.tag)}</span>
-    <h2>${txt(s.title)}</h2>
-    <p>${txt(s.text)}</p>
-    <div class="slide-foot">
-      <button class="slide-btn">${txt(s.btn)} ${document.documentElement.dir === "rtl" ? "←" : "→"}</button>
-      <div class="timer">
-        <div class="t-box"><b data-t="d">00</b><small>${T("d")}</small></div>
-        <div class="t-box"><b data-t="h">00</b><small>${T("h")}</small></div>
-        <div class="t-box"><b data-t="m">00</b><small>${T("m")}</small></div>
-      </div>
-    </div>
-  </article>`).join("");
-  dotsEl.innerHTML = SLIDES.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("");
-  cur = 0;
-  slidesEl.scrollLeft = 0;
-  if (typeof tick === "function") tick();
-}
-
-slidesEl.addEventListener("scroll", () => {
-  const i = Math.round(slidesEl.scrollLeft / (slidesEl.clientWidth + 12));
-  if (i !== cur) { cur = i; [...dotsEl.children].forEach((d, k) => d.classList.toggle("on", k === i)); }
-}, { passive: true });
-let auto = setInterval(next, 5000);
-function next() {
-  const i = (cur + 1) % SLIDES.length;
-  slidesEl.scrollTo({ left: i * (slidesEl.clientWidth + 12), behavior: "smooth" });
-}
-slidesEl.addEventListener("touchstart", () => clearInterval(auto), { passive: true });
-slidesEl.addEventListener("touchend", () => { clearInterval(auto); auto = setInterval(next, 6000); });
-
-function tick() {
-  const now = new Date();
-  const diff = Math.max(0, Math.floor((new Date(now.getFullYear() + 1, 0, 1) - now) / 1000));
-  const v = { d: Math.floor(diff / 86400), h: Math.floor(diff / 3600) % 24, m: Math.floor(diff / 60) % 60 };
-  document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = String(v[el.dataset.t]).padStart(2, "0")));
-}
-tick();
-setInterval(tick, 15000);
-
-// ================== Tablar va kartalar ==================
+// ================== Bo'limlar va kartalar ==================
+// "services" — xizmatlar + o'yinlar (asosiy ko'rinish), "games" — faqat o'yinlar
 const grid = document.getElementById("grid");
-let currentTab = "games";
+const HOT = [1, 3, 102]; // 🔥HOT belgisi
+let currentTab = "services";
+let viewMode = localStorage.getItem("viewMode") === "list" ? "list" : "grid";
 function render(tab) {
   currentTab = tab;
-  const list = PRODUCTS[tab];
-  grid.innerHTML = list.length ? list.map((p, i) => `
-    <button class="card" data-id="${p.id}" style="animation-delay:${i * 60}ms">
+  const list = tab === "services" ? [...PRODUCTS.services, ...PRODUCTS.games] : PRODUCTS.games;
+  document.getElementById("catTitle").textContent = T(tab);
+  document.getElementById("catPillText").textContent = T(tab === "services" ? "games" : "services");
+  grid.classList.toggle("list", viewMode === "list");
+  const chev = `<svg class="row-chev" viewBox="0 0 24 24"><path d="${document.documentElement.dir === "rtl" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"}"/></svg>`;
+  grid.innerHTML = list.map((p, i) => `
+    <button class="card" data-id="${p.id}" style="animation-delay:${Math.min(i, 12) * 40}ms">
       <div class="card-art${p.img ? " has-img" : ""}" style="background:${p.bg}">
-        <span class="badge">${p.curKey ? T(p.curKey) : p.cur}</span>
-        ${p.img ? `<img src="${p.img}" alt="${p.name}">` : `<span class="emoji">${p.emoji}</span>`}
+        ${p.img ? `<img src="${p.img}" alt="" loading="lazy">` : `<span class="emoji">${p.emoji}</span>`}
         ${p.lottie ? `<div class="lottie" data-src="${p.lottie}"></div>` : ""}
       </div>
-      <div class="card-body">
-        <div class="card-name">${p.name}</div>
-      </div>
-    </button>`).join("") : `<div class="empty">${T("empty")}</div>`;
+      ${HOT.includes(p.id) ? `<span class="hot">🔥HOT</span>` : ""}
+      <div class="card-name">${p.name}</div>
+      <div class="card-sub">${p.curKey ? T(p.curKey) : p.cur}</div>
+      ${chev}
+    </button>`).join("");
   playLotties();
 }
 
@@ -337,22 +270,26 @@ function playLotties() {
   })).catch(() => { /* internet bo'lmasa emoji qoladi */ });
 }
 
-const seg = document.getElementById("seg");
-seg.querySelectorAll(".seg-btn").forEach((b) => {
-  b.onclick = () => {
-    tg?.HapticFeedback?.selectionChanged?.();
-    seg.querySelectorAll(".seg-btn").forEach((x) => x.classList.toggle("active", x === b));
-    seg.classList.toggle("right", b.dataset.tab === "services");
-    render(b.dataset.tab);
-  };
-});
+// «O'yinlar» / «Xizmatlar» tugmasi — bo'limni almashtiradi
+document.getElementById("catPill").onclick = () => {
+  tg?.HapticFeedback?.selectionChanged?.();
+  render(currentTab === "services" ? "games" : "services");
+};
+// Katak / ro'yxat ko'rinishi
+const vtBtns = document.querySelectorAll("#viewToggle .vt");
+function setView(v) {
+  viewMode = v;
+  localStorage.setItem("viewMode", v);
+  vtBtns.forEach((b) => b.classList.toggle("on", b.dataset.v === v));
+  render(currentTab);
+}
+vtBtns.forEach((b) => (b.onclick = () => { tg?.HapticFeedback?.selectionChanged?.(); setView(b.dataset.v); }));
+vtBtns.forEach((b) => b.classList.toggle("on", b.dataset.v === viewMode));
 
-// «Sovg'alar» tugmasi — Xizmatlar bo'limini ochib, Telegram Gifts kartasini ko'rsatadi
-document.getElementById("qGifts").onclick = () => {
+// Yordam (quloqchin) tugmasi — botga yozish
+document.getElementById("btnSupport").onclick = () => {
   haptic();
-  seg.querySelector('[data-tab="services"]').click();
-  const card = grid.querySelector('[data-id="104"]');
-  card?.scrollIntoView({ behavior: "smooth", block: "center" });
+  tg?.openTelegramLink ? tg.openTelegramLink("https://t.me/XPcoinuz_bot") : window.open("https://t.me/XPcoinuz_bot");
 };
 
 // O'yin kartasini bosganda — o'yin sahifasi (paketlar). Xizmatlar keyinroq.
@@ -406,7 +343,6 @@ dockItems.forEach((b, i) => {
 });
 document.getElementById("btnTopup").onclick = () => { haptic(); show(1); };
 document.getElementById("btnBack").onclick = () => { haptic(); show(0); };
-document.getElementById("btnHistory").onclick = () => { haptic(); show(2); };
 
 // ================== Tarix: buyurtmalar ==================
 // Buyurtmalar keyin botdan (server orqali) keladi. Har biri:

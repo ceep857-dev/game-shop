@@ -7,7 +7,7 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=37">
+  <link rel="stylesheet" href="style.css?v=38">
 </head>
 <body>
   <!-- Ochilish animatsiyasi (2 soniya) -->
@@ -41,8 +41,8 @@
           <div class="avatar" id="avatar"><span id="avatarLetter">M</span></div>
         </div>
         <div class="user-text">
-          <div class="hello">Xayrli kech ❄️</div>
           <div class="name" id="userName" data-i18n="guest">Mehmon</div>
+          <div class="hello">Xayrli kech ❄️</div>
         </div>
       </div>
       <div class="top-actions">
@@ -50,9 +50,8 @@
           <span class="lang-flag" id="langFlag">🇺🇿</span><b id="langCode">UZ</b>
           <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg>
         </button>
-        <button class="icon-btn glass" id="btnReviews" aria-label="Fikrlar">
-          <svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
-          <i class="ping"></i>
+        <button class="icon-btn glass" id="btnSupport" aria-label="Yordam">
+          <svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v5H5a1 1 0 0 1-1-1zM20 14h-3v5h2a1 1 0 0 0 1-1z"/><path d="M17 19c0 1.5-2 2-5 2"/></svg>
         </button>
         <button class="icon-btn glass" id="btnTheme" aria-label="Rejimni almashtirish">
           <svg viewBox="0 0 24 24"><path id="themeIcon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -61,7 +60,7 @@
     </header>
 
     <!-- Archa shoxi bezagi (karta burchagida) -->
-    <img class="corner-deco" src="img/branch.svg?v=37" alt="" aria-hidden="true">
+    <img class="corner-deco" src="img/branch.svg?v=38" alt="" aria-hidden="true">
     <!-- Muz karta: balans -->
     <section class="ice-card" id="iceCard">
       <div class="ice-shine"></div>
@@ -71,47 +70,24 @@
           <path d="M50 18l-8-8M50 18l8-8M50 82l-8 8M50 82l8 8M22 34l-11 1M22 34l-4-10M78 66l11-1M78 66l4 10M22 66l-4 10M22 66l-11-1M78 34l4-10M78 34l11 1"/>
         </g>
       </svg>
-      <div class="ice-head">
-        <span class="chip">💠 <span data-i18n="wallet">XPcoin hamyon</span></span>
-        <span class="chip chip-hot">❄️ <span data-i18n="bonus">Qishki bonus +5%</span></span>
-      </div>
-      <div class="ice-label" data-i18n="bal">Balansingiz</div>
+      <div class="ice-label" data-i18n="balance">Balans</div>
       <div class="ice-sum"><b id="balance">0</b><span data-i18n="sum">so'm</span></div>
       <div class="ice-actions">
         <button class="btn-aurora" id="btnTopup">
           <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> <span data-i18n="topup">To'ldirish</span>
         </button>
-        <button class="btn-ghost" id="btnHistory">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> <span data-i18n="hist">Tarix</span>
-        </button>
       </div>
     </section>
 
-    <!-- Tezkor tugmalar -->
-    <section class="quick">
-      <button class="q-item" id="qGifts"><span class="q-ico g1">🎁</span><span data-i18n="gifts">Sovg'alar</span></button>
-      <button class="q-item"><span class="q-ico g3">🏷️</span><span data-i18n="promo">Promokod</span></button>
-      <button class="q-item"><span class="q-ico g4">💬</span><span data-i18n="help">Yordam</span></button>
+    <!-- Bo'lim sarlavhasi: nomi, boshqa bo'limga o'tish, ko'rinish -->
+    <section class="cat-head">
+      <h3 id="catTitle" data-i18n="services">Xizmatlar</h3>
+      <button class="cat-pill glass" id="catPill"><span id="catPillText" data-i18n="games">O'yinlar</span></button>
+      <div class="view-toggle glass" id="viewToggle">
+        <button class="vt on" data-v="grid" aria-label="Katak"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button>
+        <button class="vt" data-v="list" aria-label="Ro'yxat"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+      </div>
     </section>
-
-    <!-- Banner karusel -->
-    <section class="slider">
-      <div class="slides" id="slides"></div>
-      <div class="dots" id="dots"></div>
-    </section>
-
-    <!-- Bo'lim sarlavhasi + tablar -->
-    <section class="section-head">
-      <h3><span data-i18n="shop">Do'kon</span> <span class="spark">✦</span></h3>
-      <button class="icon-btn glass small" id="btnSearch" aria-label="Qidirish">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
-      </button>
-    </section>
-    <div class="seg glass" id="seg">
-      <i class="seg-glow"></i>
-      <button class="seg-btn active" data-tab="games">🎮 <span data-i18n="games">O'yinlar</span></button>
-      <button class="seg-btn" data-tab="services">⭐ <span data-i18n="services">Xizmatlar</span></button>
-    </div>
 
     <section class="grid" id="grid"></section>
    </div>
@@ -328,7 +304,7 @@
     <div class="lang-grid" id="langGrid"></div>
   </div>
 
-  <script src="i18n.js?v=37"></script>
-  <script src="app.js?v=37"></script>
+  <script src="i18n.js?v=38"></script>
+  <script src="app.js?v=38"></script>
 </body>
 </html>

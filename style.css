@@ -190,56 +190,7 @@ svg { display: block; }
 .btn-aurora svg, .btn-ghost svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .btn-aurora:active, .btn-ghost:active, .icon-btn:active, .q-item:active, .card:active, .dock-item:active { transform: scale(.95); }
 
-/* ---------------- Tezkor ---------------- */
-.quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 22px 0 24px; }
-.q-item { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; transition: transform .2s; }
-.q-ico {
-  width: 60px; height: 60px; border-radius: 22px; display: grid; place-items: center; font-size: 26px;
-  position: relative; background: var(--glass); border: 1px solid var(--stroke);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  box-shadow: var(--shadow);
-}
-.q-ico::after { /* rangli nur */
-  content: ""; position: absolute; inset: auto 12px -6px; height: 12px; border-radius: 50%; filter: blur(8px); opacity: .9; z-index: -1;
-}
-.g1::after { background: var(--pink); } .g2::after { background: var(--ice); }
-.g3::after { background: var(--mint); } .g4::after { background: var(--violet); }
-
-/* ---------------- Slayder ---------------- */
-.slider { position: relative; margin-bottom: 26px; }
-.slides { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 26px; }
-.slides::-webkit-scrollbar { display: none; }
-.slide {
-  flex: 0 0 100%; scroll-snap-align: center; height: 206px; border-radius: 26px; position: relative; overflow: hidden;
-  padding: 20px; color: #fff; border: 1px solid rgba(255, 255, 255, .18); box-shadow: var(--shadow);
-}
-.slide-tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, .16); backdrop-filter: blur(6px); }
-.slide h2 { font-family: "Unbounded"; font-weight: 800; font-size: 24px; line-height: 1.08; margin-top: 12px; max-width: 62%; position: relative; z-index: 2; }
-.slide p { font-size: 13px; opacity: .85; margin-top: 6px; max-width: 58%; position: relative; z-index: 2; font-weight: 600; }
-.slide-art { position: absolute; right: -6px; top: 50%; transform: translateY(-50%); width: 48%; z-index: 1; filter: drop-shadow(0 10px 30px rgba(0, 0, 0, .35)); }
-.slide-art .float { animation: float 4s ease-in-out infinite; transform-origin: center; }
 @keyframes float { 50% { transform: translateY(-8px) rotate(4deg); } }
-.slide-foot { position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; align-items: flex-end; justify-content: space-between; z-index: 2; gap: 8px; }
-.slide-btn { height: 38px; padding: 0 14px; border-radius: 12px; background: #fff; color: #0b1430; font-weight: 800; font-size: 13px; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
-.timer { display: flex; gap: 4px; }
-.t-box { width: 36px; padding: 5px 0 4px; text-align: center; border-radius: 10px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .22); backdrop-filter: blur(8px); }
-.t-box b { display: block; font-family: "Unbounded"; font-size: 14px; font-weight: 700; }
-.t-box small { font-size: 8px; font-weight: 800; opacity: .75; text-transform: uppercase; }
-.slide-frost { position: absolute; inset: auto 0 0 0; height: 46px; z-index: 1; opacity: .9; }
-.dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
-.dots i { width: 7px; height: 7px; border-radius: 99px; background: var(--stroke-2); transition: all .35s; }
-[data-theme="light"] .dots i { background: rgba(12, 24, 50, .18); }
-.dots i.on { width: 24px; background: var(--aurora); }
-
-/* ---------------- Bo'lim ---------------- */
-.section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.section-head h3 { font-family: "Unbounded"; font-weight: 700; font-size: 20px; letter-spacing: -.3px; }
-.spark { background: var(--aurora); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 18px; margin-bottom: 16px; }
-.seg-glow { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 14px; background: var(--aurora); box-shadow: 0 6px 20px -6px rgba(70, 184, 255, .8); transition: transform .35s cubic-bezier(.5, 0, .2, 1.3); }
-.seg.right .seg-glow { transform: translateX(100%); }
-.seg-btn { position: relative; z-index: 1; height: 42px; font-weight: 800; font-size: 14px; color: var(--muted); transition: color .3s; }
-.seg-btn.active { color: #04122a; }
 
 /* ---------------- Kartalar ---------------- */
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -757,5 +708,54 @@ body { overflow-x: hidden; }
 @keyframes deco { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
 [dir="rtl"] .corner-deco { right: auto; left: -26px; transform: scaleX(-1); animation: none; }
 
-.ice-head { max-width: calc(100% - 74px); } /* o'ng burchak bezak uchun bo'sh */
-[dir="rtl"] .ice-head { max-width: calc(100% - 74px); }
+
+/* ================= Yangi bosh sahifa (v38) ================= */
+/* Balans kartasi — sodda */
+.ice-label { margin-top: 0; font-size: 12.5px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 800; }
+.ice-sum b { font-size: 36px; }
+.ice-actions { display: flex; margin-top: 14px; }
+.ice-actions .btn-aurora { height: 44px; padding: 0 22px; border-radius: 999px; font-size: 14.5px; }
+.corner-deco { top: 56px; }
+
+/* Bo'lim sarlavhasi */
+.cat-head { display: flex; align-items: center; gap: 10px; margin: 24px 0 14px; }
+.cat-head h3 { font-family: "Unbounded"; font-weight: 700; font-size: 20px; letter-spacing: -.3px; margin-inline-end: auto; }
+.cat-pill { height: 38px; padding: 0 16px; border-radius: 999px; font-weight: 800; font-size: 13.5px; transition: transform .2s; }
+.cat-pill:active { transform: scale(.94); }
+.view-toggle { display: flex; padding: 4px; border-radius: 999px; gap: 2px; }
+.vt { width: 34px; height: 30px; border-radius: 999px; display: grid; place-items: center; color: var(--muted); transition: background .25s, color .25s; }
+.vt svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vt.on { background: var(--aurora); color: #04122a; }
+
+/* Katak ko'rinishi: 3 ustun, rasm butun kartani egallaydi, nomi pastda ustida */
+.grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.grid .card { padding: 0; border-radius: 20px; aspect-ratio: 1 / 1.12; }
+.grid .card-art { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; }
+.grid .card-art::before { background: radial-gradient(80% 50% at 20% 0%, rgba(255, 255, 255, .25), transparent 60%), linear-gradient(transparent 38%, rgba(0, 0, 0, .78)); z-index: 1; }
+.grid .card-art.has-img::before { background: linear-gradient(transparent 38%, rgba(0, 0, 0, .8)); }
+.grid .card-art .emoji { font-size: 44px; margin-top: -18%; }
+.grid .card-art .lottie { inset: 4% 12% 26%; }
+.grid .card-name {
+  position: absolute; left: 9px; right: 9px; bottom: 9px; z-index: 3; min-height: 0;
+  color: #fff; font-size: 12.5px; line-height: 1.2; text-shadow: 0 1px 4px rgba(0, 0, 0, .6);
+}
+.grid .card-sub, .grid .row-chev { display: none; }
+.hot {
+  position: absolute; top: 12px; left: 7px; z-index: 3; font-size: 9.5px; font-weight: 900; letter-spacing: .3px;
+  padding: 3px 7px; border-radius: 999px; color: #fff;
+  background: linear-gradient(90deg, #ff3d6e, #ff8a3d); box-shadow: 0 4px 12px -2px rgba(255, 70, 90, .6);
+}
+[dir="rtl"] .hot { left: auto; right: 7px; }
+
+/* Ro'yxat ko'rinishi */
+.grid.list { grid-template-columns: 1fr; gap: 8px; }
+.grid.list .card { aspect-ratio: auto; display: grid; grid-template-columns: 56px 1fr 20px; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 8px; border-radius: 18px; }
+.grid.list .card-art { position: relative; inset: auto; grid-row: 1 / 3; width: 56px; height: 56px; border-radius: 14px; }
+.grid.list .card-art::after { height: 8px; background: radial-gradient(ellipse 6px 5px at 50% 0, #fff 98%, transparent) 0 0 / 14px 8px repeat-x, linear-gradient(#fff, #fff) top / 100% 3px no-repeat; }
+.grid.list .card-art .emoji { font-size: 30px; margin: 0; }
+.grid.list .card-art .lottie { inset: 6%; }
+.grid.list .card-name { position: static; min-height: 0; font-size: 14.5px; color: var(--text); text-shadow: none; align-self: end; -webkit-line-clamp: 1; }
+.grid.list .card-sub { display: block; grid-column: 2; font-size: 12px; font-weight: 700; color: var(--muted); align-self: start; margin-top: 2px; }
+.grid.list .row-chev { display: block; grid-column: 3; grid-row: 1 / 3; width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.grid.list .hot { position: absolute; top: 50%; transform: translateY(-50%); left: auto; right: 40px; }
+[dir="rtl"] .grid.list .hot { right: auto; left: 40px; }
