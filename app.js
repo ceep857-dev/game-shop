@@ -24,7 +24,7 @@ const PRODUCTS = {
     { id: 15, name: "Dream League Soccer 2027", cur: "Coins", emoji: "👟", img: "img/dls.jpg?v=2", bg: "linear-gradient(150deg,#a0f0ff,#1a8ab8 55%,#062a40)" },
   ],
   services: [
-    { id: 101, name: "Telegram Premium", cur: "1–12 oy", curKey: "months", from: 55000, packs: 3, emoji: "💎", bg: "linear-gradient(150deg,#c7b2ff,#7c3aed 55%,#2a0f63)" },
+    { id: 101, name: "Telegram Premium", cur: "1–12 oy", curKey: "months", from: 55000, packs: 3, emoji: "💎", img: "img/premium.jpg?v=1", bg: "linear-gradient(150deg,#c7b2ff,#7c3aed 55%,#2a0f63)" },
     { id: 102, name: "Telegram Stars", cur: "Stars", from: 9000, packs: 6, emoji: "🌟", bg: "linear-gradient(150deg,#fff0a8,#f5a70b 55%,#7a3b0c)" },
     { id: 103, name: "Steam", cur: "Hamyon", curKey: "steamw", from: 30000, packs: 4, emoji: "🎮", bg: "linear-gradient(150deg,#8ec5ff,#1e4bb8 55%,#0a1638)" },
   ],
