@@ -7,7 +7,7 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
   <!-- Fon: qutb shafag'i, yulduzlar, tog'lar, qor -->
@@ -186,6 +186,57 @@
     </div>
     <div class="ord-list" id="ordList"></div>
    </div>
+   <!-- ================= Profil ================= -->
+   <div class="view" id="viewProf" hidden>
+    <section class="pr-hero">
+      <span class="pr-side pr-left" aria-hidden="true">🎅</span>
+      <div class="pr-ava-wrap">
+        <svg class="pr-hat" viewBox="0 0 120 80" aria-hidden="true">
+          <path d="M14 62 C30 20 70 4 100 22 C92 30 88 44 90 60 Z" fill="#e8344e"/>
+          <path d="M100 22 C104 32 104 42 100 52" stroke="#b81f38" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <rect x="6" y="56" width="92" height="18" rx="9" fill="#fff"/>
+          <circle cx="104" cy="54" r="11" fill="#fff"/>
+        </svg>
+        <div class="pr-ava" id="prAva"><span id="prLetter">M</span></div>
+      </div>
+      <span class="pr-side pr-right" aria-hidden="true">☃️</span>
+      <h2 class="pr-name" id="prName" data-i18n="guest">Mehmon</h2>
+      <button class="pr-id glass" id="prId"><span id="prIdText">ID: —</span>
+        <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>
+      </button>
+    </section>
+
+    <section class="pr-stats">
+      <div class="pay-box pr-stat"><b id="prDoneCnt">0</b><small data-i18n="prDone">Bajarilgan buyurtmalar</small></div>
+      <div class="pay-box pr-stat"><b><span class="bal-val">0</span> <em data-i18n="sum">so'm</em></b><small data-i18n="bal">Balansingiz</small></div>
+    </section>
+
+    <h5 class="pr-h" data-i18n="prSvc">Xizmatlar</h5>
+    <section class="pay-box pr-menu">
+      <button class="pr-row" data-act="invite">
+        <span class="pr-ico ic-violet"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 19c.9-3.2 3.3-5 6.2-5s5.3 1.8 6.2 5"/><path d="M16 5.2a3.4 3.4 0 0 1 0 6.6M18.2 14.4c1.5.7 2.6 2.2 3 4.6"/></svg></span>
+        <span class="pr-txt"><b data-i18n="inv">Do'stlarni taklif qilish</b><small data-i18n="invSub">Bonus oling</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </section>
+    <section class="pay-box pr-menu">
+      <button class="pr-row" data-act="support">
+        <span class="pr-ico ic-ice"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4.5" height="6.5" rx="2"/><rect x="16.5" y="13" width="4.5" height="6.5" rx="2"/></svg></span>
+        <span class="pr-txt"><b data-i18n="sup">Qo'llab-quvvatlash</b></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </section>
+
+    <h5 class="pr-h" data-i18n="legal">Huquqiy hujjatlar</h5>
+    <section class="pay-box pr-menu">
+      <button class="pr-row" data-act="offer">
+        <span class="pr-ico ic-ice"><svg viewBox="0 0 24 24"><path d="M6 3.5h8.5L18 7v13.5H6z"/><path d="M9 11h6M9 14.5h6M9 7.5h3"/></svg></span>
+        <span class="pr-txt"><b data-i18n="offer">Ommaviy oferta</b></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="pr-row" data-act="privacy">
+        <span class="pr-ico ic-mint"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <span class="pr-txt"><b data-i18n="privacy">Maxfiylik siyosati</b></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </section>
+   </div>
   </main>
 
   <!-- Pastki menyu -->
@@ -219,7 +270,7 @@
     <div class="lang-grid" id="langGrid"></div>
   </div>
 
-  <script src="i18n.js?v=19"></script>
-  <script src="app.js?v=19"></script>
+  <script src="i18n.js?v=20"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>

@@ -249,3 +249,30 @@ const ORD_TXT = {
   ko: ["주문 내역", "주문 ID 또는 게임으로 검색...", "전체", "대기 중", "완료", "취소됨", "주문 내역이 없습니다", "첫 주문이 여기에 표시됩니다.", "검색 결과가 없습니다"],
 };
 for (const [lang, arr] of Object.entries(ORD_TXT)) ORD_KEYS.forEach((k, i) => (I18N[lang][k] = arr[i]));
+
+// ---------- Profil ----------
+// Tartib: prDone, prSvc, inv, invSub, sup, legal, offer, privacy, copied
+const PR_KEYS = ["prDone", "prSvc", "inv", "invSub", "sup", "legal", "offer", "privacy", "copied"];
+const PR_TXT = {
+  uz: ["Bajarilgan buyurtmalar", "Xizmatlar", "Do'stlarni taklif qilish", "Do'stlaringizni taklif qiling va har bir to'lovidan bonus oling", "Qo'llab-quvvatlash", "Huquqiy hujjatlar", "Ommaviy oferta", "Maxfiylik siyosati", "Nusxalandi ✓"],
+  oz: ["Бажарилган буюртмалар", "Хизматлар", "Дўстларни таклиф қилиш", "Дўстларингизни таклиф қилинг ва ҳар бир тўловидан бонус олинг", "Қўллаб-қувватлаш", "Ҳуқуқий ҳужжатлар", "Оммавий оферта", "Махфийлик сиёсати", "Нусхаланди ✓"],
+  ru: ["Выполненные заказы", "Сервисы", "Пригласить друзей", "Приглашайте друзей и получайте бонус с каждой их оплаты", "Поддержка", "Правовые документы", "Публичная оферта", "Политика конфиденциальности", "Скопировано ✓"],
+  en: ["Completed orders", "Services", "Invite friends", "Invite friends and get a bonus from each of their payments", "Support", "Legal documents", "Public offer", "Privacy policy", "Copied ✓"],
+  kk: ["Орындалған тапсырыстар", "Қызметтер", "Достарды шақыру", "Достарыңызды шақырып, әр төлемінен бонус алыңыз", "Қолдау", "Құқықтық құжаттар", "Жария оферта", "Құпиялылық саясаты", "Көшірілді ✓"],
+  ky: ["Аткарылган буйрутмалар", "Кызматтар", "Досторду чакыруу", "Досторуңузду чакырып, ар бир төлөмүнөн бонус алыңыз", "Колдоо", "Укуктук документтер", "Ачык оферта", "Купуялык саясаты", "Көчүрүлдү ✓"],
+  tg: ["Фармоишҳои иҷрошуда", "Хизматҳо", "Даъвати дӯстон", "Дӯстонро даъват кунед ва аз ҳар пардохташон бонус гиред", "Дастгирӣ", "Ҳуҷҷатҳои ҳуқуқӣ", "Офертаи оммавӣ", "Сиёсати махфият", "Нусхабардорӣ шуд ✓"],
+  tk: ["Ýerine ýetirilen sargytlar", "Hyzmatlar", "Dostlary çagyrmak", "Dostlaryňyzy çagyryň we her tölegden bonus alyň", "Goldaw", "Hukuk resminamalary", "Köpçülikleýin oferta", "Gizlinlik syýasaty", "Göçürildi ✓"],
+  az: ["Tamamlanan sifarişlər", "Xidmətlər", "Dostları dəvət et", "Dostlarınızı dəvət edin və hər ödənişindən bonus qazanın", "Dəstək", "Hüquqi sənədlər", "İctimai oferta", "Məxfilik siyasəti", "Kopyalandı ✓"],
+  tr: ["Tamamlanan siparişler", "Hizmetler", "Arkadaşlarını davet et", "Arkadaşlarını davet et, her ödemelerinden bonus kazan", "Destek", "Yasal belgeler", "Kamu ofertası", "Gizlilik politikası", "Kopyalandı ✓"],
+  ar: ["الطلبات المكتملة", "الخدمات", "دعوة الأصدقاء", "ادعُ أصدقاءك واحصل على مكافأة من كل دفعة لهم", "الدعم", "المستندات القانونية", "العرض العام", "سياسة الخصوصية", "تم النسخ ✓"],
+  fa: ["سفارش‌های انجام‌شده", "خدمات", "دعوت از دوستان", "دوستانتان را دعوت کنید و از هر پرداختشان پاداش بگیرید", "پشتیبانی", "اسناد حقوقی", "پیشنهاد عمومی", "سیاست حریم خصوصی", "کپی شد ✓"],
+  hi: ["पूरे हुए ऑर्डर", "सेवाएँ", "दोस्तों को आमंत्रित करें", "दोस्तों को बुलाएँ और उनके हर भुगतान पर बोनस पाएँ", "सहायता", "कानूनी दस्तावेज़", "सार्वजनिक ऑफ़र", "गोपनीयता नीति", "कॉपी हो गया ✓"],
+  zh: ["已完成订单", "服务", "邀请好友", "邀请好友，从他们的每笔付款中获得奖励", "客服支持", "法律文件", "公开要约", "隐私政策", "已复制 ✓"],
+  es: ["Pedidos completados", "Servicios", "Invitar amigos", "Invita amigos y gana un bono por cada uno de sus pagos", "Soporte", "Documentos legales", "Oferta pública", "Política de privacidad", "Copiado ✓"],
+  fr: ["Commandes terminées", "Services", "Inviter des amis", "Invitez des amis et recevez un bonus sur chacun de leurs paiements", "Assistance", "Documents légaux", "Offre publique", "Politique de confidentialité", "Copié ✓"],
+  de: ["Abgeschlossene Bestellungen", "Dienste", "Freunde einladen", "Lade Freunde ein und erhalte einen Bonus auf jede ihrer Zahlungen", "Support", "Rechtliche Dokumente", "Öffentliches Angebot", "Datenschutzerklärung", "Kopiert ✓"],
+  pt: ["Pedidos concluídos", "Serviços", "Convidar amigos", "Convide amigos e ganhe bônus em cada pagamento deles", "Suporte", "Documentos legais", "Oferta pública", "Política de privacidade", "Copiado ✓"],
+  id: ["Pesanan selesai", "Layanan", "Undang teman", "Undang teman dan dapatkan bonus dari setiap pembayaran mereka", "Dukungan", "Dokumen hukum", "Penawaran publik", "Kebijakan privasi", "Disalin ✓"],
+  ko: ["완료된 주문", "서비스", "친구 초대", "친구를 초대하고 친구의 결제마다 보너스를 받으세요", "고객 지원", "법적 문서", "공개 약관", "개인정보 처리방침", "복사됨 ✓"],
+};
+for (const [lang, arr] of Object.entries(PR_TXT)) PR_KEYS.forEach((k, i) => (I18N[lang][k] = arr[i]));

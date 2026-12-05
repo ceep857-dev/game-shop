@@ -526,3 +526,52 @@ body.sheet-open .sheet { transform: translate(-50%, 0); }
 .st-pending { color: #ffb547; background: rgba(255, 181, 71, .14); }
 .st-done { color: var(--mint); background: rgba(62, 242, 196, .14); }
 .st-cancelled { color: #ff6b81; background: rgba(255, 107, 129, .14); }
+
+/* =========================================================
+   Profil
+   ========================================================= */
+.pr-hero { position: relative; text-align: center; padding-top: 26px; }
+.pr-hero::before { /* avatar ostidagi nur */
+  content: ""; position: absolute; left: 50%; top: 40px; width: 260px; height: 120px; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(70, 184, 255, .45), transparent); filter: blur(10px); pointer-events: none;
+}
+.pr-ava-wrap { position: relative; width: 116px; height: 116px; margin: 0 auto; }
+.pr-ava {
+  width: 100%; height: 100%; border-radius: 50%; overflow: hidden; display: grid; place-items: center; position: relative;
+  font-family: "Unbounded"; font-weight: 800; font-size: 42px; color: #fff;
+  background: linear-gradient(150deg, #46b8ff, #3a5cff 60%, #6b3aff);
+  border: 4px solid rgba(255, 255, 255, .85); box-shadow: 0 16px 40px -10px rgba(70, 120, 255, .9), 0 0 0 8px rgba(70, 184, 255, .12);
+}
+.pr-ava img { width: 100%; height: 100%; object-fit: cover; }
+.pr-hat { position: absolute; width: 74px; right: -16px; top: -20px; z-index: 2; transform: rotate(18deg); filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .3)); }
+.pr-side { position: absolute; top: 46px; font-size: 62px; line-height: 1; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .35)); animation: float 4s ease-in-out infinite; }
+.pr-left { left: calc(50% - 150px); }
+.pr-right { right: calc(50% - 150px); animation-delay: -2s; }
+.pr-name { font-family: "Unbounded"; font-weight: 700; font-size: 21px; margin-top: 16px; position: relative; padding: 0 10px; overflow-wrap: anywhere; }
+.pr-id { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; height: 36px; padding: 0 14px; border-radius: 99px; font-size: 13.5px; font-weight: 700; color: var(--muted); transition: transform .15s; }
+.pr-id svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
+.pr-id:active { transform: scale(.95); }
+
+.pr-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pr-stat { text-align: center; padding: 20px 10px 16px; }
+.pr-stat b { display: block; font-family: "Unbounded"; font-weight: 800; font-size: 22px; }
+.pr-stat b em { font-style: normal; font-family: "Manrope"; font-size: 13px; color: var(--muted); }
+.pr-stat small { display: block; margin-top: 6px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+
+.pr-h { margin: 26px 4px -4px; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.pr-menu { padding: 6px; margin-top: 16px; }
+.pr-row { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 10px; border-radius: 18px; text-align: start; transition: background .2s, transform .15s; }
+.pr-row + .pr-row { border-top: 1px solid var(--stroke); border-radius: 0 0 18px 18px; }
+.pr-row:active { transform: scale(.98); background: rgba(255, 255, 255, .05); }
+.pr-ico { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; flex-shrink: 0; }
+.pr-ico svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ic-violet { color: var(--violet); background: rgba(164, 107, 255, .14); border: 1px solid rgba(164, 107, 255, .3); }
+.ic-ice { color: var(--ice); background: rgba(70, 184, 255, .14); border: 1px solid rgba(70, 184, 255, .3); }
+.ic-mint { color: var(--mint); background: rgba(62, 242, 196, .12); border: 1px solid rgba(62, 242, 196, .3); }
+[data-theme="light"] .ic-mint { color: #0a8f74; }
+.pr-txt { flex: 1; min-width: 0; }
+.pr-txt b { display: block; font-size: 15.5px; font-weight: 800; }
+.pr-txt small { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.35; }
+.chev { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[dir="rtl"] .chev { transform: scaleX(-1); }
+@media (max-width: 360px) { .pr-side { font-size: 48px; } .pr-left { left: 10px; } .pr-right { right: 10px; } }

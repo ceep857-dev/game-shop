@@ -71,17 +71,23 @@ function applyLang(code) {
 (function user() {
   const u = tg?.initDataUnsafe?.user;
   if (!u) return;
-  const nameEl = document.getElementById("userName");
-  nameEl.removeAttribute("data-i18n");
-  nameEl.textContent = [u.first_name, u.last_name].filter(Boolean).join(" ");
-  const letter = document.getElementById("avatarLetter");
-  letter.textContent = (u.first_name || "M")[0].toUpperCase();
-  if (u.photo_url) {
-    const img = new Image();
-    img.alt = "";
-    img.onload = () => letter.replaceWith(img);
-    img.src = u.photo_url;
+  const full = [u.first_name, u.last_name].filter(Boolean).join(" ");
+  const first = (u.first_name || "M")[0].toUpperCase();
+  // bosh sahifa va profil uchun ism + rasm
+  for (const [nameId, letterId] of [["userName", "avatarLetter"], ["prName", "prLetter"]]) {
+    const nameEl = document.getElementById(nameId);
+    nameEl.removeAttribute("data-i18n");
+    nameEl.textContent = full;
+    const letter = document.getElementById(letterId);
+    letter.textContent = first;
+    if (u.photo_url) {
+      const img = new Image();
+      img.alt = "";
+      img.onload = () => letter.replaceWith(img);
+      img.src = u.photo_url;
+    }
   }
+  document.getElementById("prIdText").textContent = "ID: " + u.id;
 })();
 
 // ================== Rejim ==================
@@ -274,8 +280,8 @@ function toast(text) {
 }
 
 // ================== Sahifalar va pastki menyu ==================
-// 0 — Asosiy, 1 — Balans, 2 — Tarix. Profil keyingi bosqichda.
-const VIEWS = ["viewHome", "viewBal", "viewHist"].map((id) => document.getElementById(id));
+// 0 — Asosiy, 1 — Balans, 2 — Tarix, 3 — Profil
+const VIEWS = ["viewHome", "viewBal", "viewHist", "viewProf"].map((id) => document.getElementById(id));
 const dock = document.getElementById("dock");
 const glow = document.getElementById("dockGlow");
 const dockItems = [...dock.querySelectorAll(".dock-item")];
@@ -314,6 +320,7 @@ const ordSearch = document.getElementById("ordSearch");
 const ST_KEY = { pending: "fPend", done: "fDone", cancelled: "fCanc" };
 const BOX_SVG = `<svg viewBox="0 0 24 24"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9.2M7.8 5.1l8.4 4.7"/></svg>`;
 function renderOrders() {
+  document.getElementById("prDoneCnt").textContent = ORDERS.filter((o) => o.status === "done").length;
   const q = ordSearch.value.trim().toLowerCase();
   const all = PRODUCTS.games.concat(PRODUCTS.services);
   const list = ORDERS.filter((o) => {
@@ -395,5 +402,22 @@ langGrid.addEventListener("click", (e) => {
   sheet.addEventListener("touchstart", (e) => { if (sheet.scrollTop <= 0) y0 = e.touches[0].clientY; }, { passive: true });
   sheet.addEventListener("touchend", (e) => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 70) closeSheet(); y0 = null; });
 })();
+
+// ================== Profil ==================
+document.getElementById("prId").onclick = async () => {
+  const id = tg?.initDataUnsafe?.user?.id;
+  if (!id) return;
+  try { await navigator.clipboard.writeText(String(id)); } catch { /* eski brauzer */ }
+  tg?.HapticFeedback?.notificationOccurred?.("success");
+  toast(T("copied"));
+};
+document.getElementById("viewProf").addEventListener("click", (e) => {
+  const row = e.target.closest("[data-act]");
+  if (!row) return;
+  haptic();
+  // Qo'llab-quvvatlash — bot chatiga qaytaradi (u yerda «Yordam» bor). Qolganlari keyinroq.
+  if (row.dataset.act === "support" && tg?.openTelegramLink) tg.openTelegramLink("https://t.me/XPcoinuz_bot");
+  else toast(T("soonT"));
+});
 
 applyLang(LANG);
