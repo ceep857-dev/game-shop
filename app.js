@@ -158,6 +158,60 @@ document.getElementById("btnTheme").onclick = () => {
   frame();
 })();
 
+// ================== Archa o'yinchoqlari: yon tomonlarda tebranib turadi ==================
+(function ornaments() {
+  // oltin yaltiroq qor parchasi
+  const flake = (cx, cy, L, w) => {
+    let d = "";
+    for (let k = 0; k < 6; k++) {
+      const a = (Math.PI / 3) * k, c = Math.cos(a), s = Math.sin(a);
+      const P = (t, off = 0, len = 0) => {
+        const x = cx + c * L * t, y = cy + s * L * t;
+        if (!len) return [x, y];
+        const b = a + off;
+        return [x + Math.cos(b) * len, y + Math.sin(b) * len];
+      };
+      const [ex, ey] = P(1);
+      d += `M${cx} ${cy}L${ex.toFixed(1)} ${ey.toFixed(1)}`;
+      for (const t of [0.45, 0.72]) {
+        const [bx, by] = P(t), bl = L * (t < 0.6 ? 0.32 : 0.22);
+        for (const off of [0.75, -0.75]) {
+          const [qx, qy] = P(t, off, bl);
+          d += `M${bx.toFixed(1)} ${by.toFixed(1)}L${qx.toFixed(1)} ${qy.toFixed(1)}`;
+        }
+      }
+    }
+    return `<path d="${d}" stroke="url(#og)" stroke-width="${w}" stroke-linecap="round" fill="none"/>
+      <path d="${d}" stroke="#fff6c8" stroke-width="${w * 0.45}" stroke-linecap="round" stroke-dasharray="0.1 ${w * 2.2}" fill="none" opacity=".9"/>`;
+  };
+  const ball = (id, c1, c2, c3) => `<svg viewBox="0 0 100 120">
+    <defs>
+      <radialGradient id="b${id}" cx="35%" cy="38%" r="70%"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></radialGradient>
+      <clipPath id="c${id}"><circle cx="50" cy="72" r="46"/></clipPath>
+    </defs>
+    <circle cx="50" cy="7" r="5" fill="none" stroke="#d9b45a" stroke-width="2.2"/>
+    <rect x="37" y="11" width="26" height="15" rx="3" fill="url(#oc)"/>
+    <path d="M41 13v11M45.5 13v11M50 13v11M54.5 13v11M59 13v11" stroke="#8a6414" stroke-width="1.3" opacity=".7"/>
+    <circle cx="50" cy="72" r="46" fill="url(#b${id})"/>
+    <g clip-path="url(#c${id})">${flake(50, 74, 26, 2.6)}${flake(8, 40, 18, 2)}${flake(94, 50, 17, 2)}${flake(22, 112, 16, 2)}${flake(84, 108, 15, 2)}</g>
+    <ellipse cx="34" cy="50" rx="13" ry="8" fill="#fff" opacity=".28" transform="rotate(-35 34 50)"/>
+  </svg>`;
+  // gradientlar bir marta
+  const defs = `<svg width="0" height="0" style="position:absolute"><defs>
+    <linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#e2b54a"/><stop offset="1" stop-color="#a87a1c"/></linearGradient>
+    <linearGradient id="oc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6414"/><stop offset=".35" stop-color="#ffe9a0"/><stop offset=".7" stop-color="#d9a93a"/><stop offset="1" stop-color="#7a560f"/></linearGradient>
+  </defs></svg>`;
+  const RED = ["#ff6b6b", "#c0182c", "#5a0612"], GREEN = ["#5fe39a", "#138a4a", "#04331b"];
+  // [tomon, chetdan, ip uzunligi, o'lcham, rang, tebranish vaqti]
+  const list = [
+    ["left", -18, 78, 54, RED, 3.6], ["left", 0, 330, 34, GREEN, 4.4],
+    ["right", -18, 112, 56, GREEN, 3.9], ["right", 0, 340, 32, RED, 4.8],
+  ];
+  document.getElementById("ornaments").innerHTML = defs + list.map(([side, x, len, size, col, dur], i) =>
+    `<div class="orn" style="${side}:${x}px;--len:${len}px;--size:${size}px;--dur:${dur}s;--amp:${Math.min(7, 560 / (len + size)).toFixed(1)}deg;animation-delay:${-i * 1.1}s">
+      <i class="orn-str"></i>${ball(i, ...col)}</div>`).join("");
+})();
+
 // ================== Muz karta: barmoq bilan 3D qiyshayish ==================
 (function tilt() {
   const card = document.getElementById("iceCard");
