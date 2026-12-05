@@ -355,3 +355,124 @@ body.sheet-open .sheet { transform: translate(-50%, 0); }
 [dir="rtl"] .ice-flake { right: auto; left: -34px; }
 [dir="rtl"] .seg, [dir="rtl"] .dock, [dir="rtl"] .slides { direction: ltr; }
 [dir="rtl"] .slide { direction: rtl; }
+
+/* =========================================================
+   Balansni to'ldirish sahifasi
+   ========================================================= */
+.view[hidden] { display: none; }
+.view { animation: viewIn .35s ease-out; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(10px); } }
+
+.bal-top { display: flex; align-items: center; gap: 12px; margin: 4px 0 18px; }
+.bal-top h2 { font-family: "Unbounded"; font-weight: 700; font-size: 19px; letter-spacing: -.3px; }
+.icon-btn svg path:only-child { stroke-width: 2.2; }
+[dir="rtl"] #btnBack svg { transform: scaleX(-1); }
+
+.bal-card { padding: 18px 20px 20px; }
+.bal-card .ice-label { margin-top: 0; text-transform: uppercase; letter-spacing: .8px; font-size: 12px; }
+.bal-snowman { position: absolute; right: 14px; bottom: -6px; font-size: 76px; line-height: 1; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .35)); animation: float 4s ease-in-out infinite; pointer-events: none; }
+[dir="rtl"] .bal-snowman { right: auto; left: 14px; }
+.bal-note { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--muted); position: relative; }
+.bal-note svg { width: 16px; height: 16px; fill: none; stroke: var(--mint); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Qor qopqoqli shisha bloklar */
+.pay-box {
+  position: relative; margin-top: 18px; padding: 18px 14px 14px; border-radius: 24px;
+  background: var(--glass); border: 1px solid var(--stroke); box-shadow: var(--shadow);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.pay-box::before {
+  content: ""; position: absolute; left: 10px; right: 10px; top: -5px; height: 12px; pointer-events: none;
+  background:
+    radial-gradient(ellipse 10px 7px at 50% 0, #fff 98%, transparent) 0 4px / 26px 12px repeat-x,
+    linear-gradient(#fff, #fff) top / 100% 5px no-repeat;
+  border-radius: 8px 8px 0 0; opacity: .92; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .18));
+}
+.pay-head { display: flex; align-items: center; gap: 12px; }
+.pay-ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; color: #fff; }
+.pay-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ico-card { background: linear-gradient(140deg, #46b8ff, #3a5cff); box-shadow: 0 8px 18px -6px rgba(70, 120, 255, .8); }
+.ico-apps { background: linear-gradient(140deg, #a46bff, #6b3aff); box-shadow: 0 8px 18px -6px rgba(140, 90, 255, .8); }
+.ico-world { background: linear-gradient(140deg, #3ef2c4, #13a3a0); box-shadow: 0 8px 18px -6px rgba(40, 200, 180, .8); }
+.pay-title { min-width: 0; flex: 1; }
+.pay-title h4 { font-family: "Unbounded"; font-weight: 700; font-size: 15px; }
+.pay-title p { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+.tag-auto { flex-shrink: 0; font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 99px; color: var(--mint); background: rgba(62, 242, 196, .12); border: 1px solid rgba(62, 242, 196, .35); }
+[data-theme="light"] .tag-auto { color: #0a8f74; }
+
+/* Summa */
+.amt label { display: block; font-size: 13px; font-weight: 800; color: var(--muted); }
+.amt-row { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; padding-bottom: 8px; border-bottom: 1.5px solid var(--stroke-2); }
+.amt-row:focus-within { border-image: var(--aurora) 1; }
+.amt-row input {
+  flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--text);
+  font-family: "Unbounded"; font-weight: 800; font-size: 30px; letter-spacing: -.5px;
+}
+.amt-row input::placeholder { color: var(--muted); opacity: .5; }
+.amt-row span { font-weight: 800; color: var(--muted); }
+.amt-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
+.amt-chips button { height: 36px; border-radius: 12px; font-size: 12.5px; font-weight: 800; background: rgba(255, 255, 255, .07); border: 1px solid var(--stroke); transition: transform .15s; }
+[data-theme="light"] .amt-chips button { background: rgba(255, 255, 255, .8); }
+.amt-chips button.on { color: #04122a; background: var(--aurora); border-color: transparent; }
+
+/* Asosiy usul: karta */
+.pay-main {
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(70, 184, 255, .28), transparent 60%),
+    radial-gradient(100% 100% at 0% 100%, rgba(62, 242, 196, .18), transparent 60%),
+    var(--glass);
+  border-color: rgba(70, 184, 255, .35);
+}
+.card-logos { display: flex; gap: 8px; margin: 14px 0; }
+.lg { height: 40px; flex: 1; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: "Unbounded"; font-weight: 800; font-size: 14px; letter-spacing: .5px; }
+.lg-uzcard { background: #fff; color: #1c3f94; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .5); }
+.lg-uzcard i { width: 14px; height: 14px; border-radius: 4px; background: linear-gradient(135deg, #1c3f94 50%, #2bb24c 50%); }
+.lg-humo { background: linear-gradient(135deg, #0f2a5c, #1a3f80); color: #ff9c1a; border: 1px solid rgba(255, 156, 26, .4); }
+.pay-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.pay-btn {
+  height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-weight: 800; font-size: 15px; color: #04122a; background: #fff; box-shadow: 0 10px 24px -10px rgba(70, 184, 255, .9); transition: transform .2s;
+}
+.pay-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.fee { width: 80px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(62, 242, 196, .1); border: 1px solid rgba(62, 242, 196, .3); }
+.fee b { font-family: "Unbounded"; font-size: 16px; color: var(--mint); }
+.fee small { font-size: 10px; font-weight: 700; color: var(--muted); }
+[data-theme="light"] .fee b { color: #0a8f74; }
+
+/* Ilovalar */
+.apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.app-tile {
+  height: 92px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: #fff; color: #0c1832; box-shadow: 0 8px 20px -12px rgba(0, 0, 0, .6); transition: transform .2s;
+}
+.app-tile small { font-size: 11.5px; font-weight: 800; color: #5d6b8f; }
+.lg-payme { font-family: "Unbounded"; font-weight: 800; font-size: 17px; color: #0c1832; display: flex; align-items: center; }
+.lg-payme i { font-style: normal; margin-left: 2px; padding: 1px 6px 2px; border-radius: 8px; background: #33cccc; color: #fff; }
+.lg-click { font-family: "Unbounded"; font-weight: 700; font-size: 17px; color: #0b1f4d; display: flex; align-items: center; gap: 5px; }
+.lg-click i { width: 18px; height: 18px; border-radius: 50%; border: 4.5px solid #00a2ff; }
+.lg-uzum { font-family: "Unbounded"; font-weight: 800; font-size: 17px; color: #7000ff; display: flex; flex-direction: column; align-items: center; line-height: .95; }
+.lg-uzum i { font-style: normal; font-size: 9px; letter-spacing: 2px; color: #7000ff; opacity: .75; }
+
+/* Chet eldan */
+.abroad { display: grid; gap: 8px; margin-top: 14px; }
+.ab-row {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; text-align: start;
+  background: rgba(255, 255, 255, .06); border: 1px solid var(--stroke); transition: transform .2s;
+}
+[data-theme="light"] .ab-row { background: rgba(255, 255, 255, .7); }
+.ab-row b { flex: 1; font-size: 14px; font-weight: 800; }
+.ab-row em { font-style: normal; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 99px; color: var(--violet); background: rgba(164, 107, 255, .14); border: 1px solid rgba(164, 107, 255, .35); }
+.ab-ico { width: 40px; height: 30px; border-radius: 8px; display: grid; place-items: center; font-weight: 900; flex-shrink: 0; }
+.lg-visa { background: #fff; color: #1a1f71; font-style: italic; font-size: 13px; letter-spacing: .5px; }
+.ab-star { background: linear-gradient(135deg, #ffd34d, #f59e0b); font-size: 16px; }
+.ab-usdt { background: #26a17b; color: #fff; font-size: 18px; }
+.pay-btn:active, .app-tile:active, .ab-row:active, .amt-chips button:active { transform: scale(.96); }
+
+/* Xabarcha */
+.toast {
+  position: fixed; z-index: 70; left: 50%; bottom: calc(100px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
+  padding: 12px 18px; border-radius: 16px; font-weight: 800; font-size: 14px; white-space: nowrap;
+  color: #04122a; background: #fff; box-shadow: 0 14px 30px -10px rgba(0, 0, 0, .6);
+  opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }

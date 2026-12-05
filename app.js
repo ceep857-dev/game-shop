@@ -262,15 +262,66 @@ grid.addEventListener("click", (e) => {
   haptic("light");
 });
 
-// ================== Pastki menyu ==================
+// ================== Xabarcha ==================
+const toastEl = document.getElementById("toast");
+let toastTimer;
+function toast(text) {
+  toastEl.textContent = text;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+}
+
+// ================== Sahifalar va pastki menyu ==================
+// 0 — Asosiy, 1 — Balans. Tarix va Profil keyingi bosqichda.
+const VIEWS = [document.getElementById("viewHome"), document.getElementById("viewBal")];
 const dock = document.getElementById("dock");
 const glow = document.getElementById("dockGlow");
-dock.querySelectorAll(".dock-item").forEach((b, i) => {
+const dockItems = [...dock.querySelectorAll(".dock-item")];
+let view = 0;
+function goBack() { show(0); }
+function show(i) {
+  if (view === i) return;
+  view = i;
+  VIEWS.forEach((v, k) => (v.hidden = k !== i));
+  dockItems.forEach((x, k) => x.classList.toggle("active", k === i));
+  glow.style.transform = `translateX(${i * 100}%)`;
+  scrollTo(0, 0);
+  if (tg?.BackButton) {
+    if (i) { tg.BackButton.show(); tg.BackButton.onClick(goBack); }
+    else { tg.BackButton.hide(); tg.BackButton.offClick(goBack); }
+  }
+}
+dockItems.forEach((b, i) => {
   b.onclick = () => {
     haptic();
-    dock.querySelectorAll(".dock-item").forEach((x) => x.classList.toggle("active", x === b));
-    glow.style.transform = `translateX(${i * 100}%)`;
+    if (i < VIEWS.length) show(i);
+    else toast(T("soonT"));
   };
+});
+document.getElementById("btnTopup").onclick = () => { haptic(); show(1); };
+document.getElementById("btnBack").onclick = () => { haptic(); show(0); };
+
+// ================== Balansni to'ldirish ==================
+const amtIn = document.getElementById("amtIn");
+const chips = document.getElementById("amtChips");
+amtIn.addEventListener("input", () => {
+  const n = parseInt(amtIn.value.replace(/\D/g, "").slice(0, 9), 10);
+  amtIn.value = n ? fmt(n) : "";
+  chips.querySelectorAll("button").forEach((c) => c.classList.toggle("on", +c.dataset.v === n));
+});
+chips.addEventListener("click", (e) => {
+  const c = e.target.closest("button");
+  if (!c) return;
+  tg?.HapticFeedback?.selectionChanged?.();
+  amtIn.value = fmt(+c.dataset.v);
+  chips.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === c));
+});
+// To'lov usullari hozircha ulanmagan — bosilganda «Tez orada» chiqadi
+document.getElementById("viewBal").addEventListener("click", (e) => {
+  if (!e.target.closest("[data-m]")) return;
+  tg?.HapticFeedback?.notificationOccurred?.("warning");
+  toast(T("soonT"));
 });
 
 // ================== Til tanlash oynasi ==================
