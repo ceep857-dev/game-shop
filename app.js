@@ -26,6 +26,7 @@ const PRODUCTS = {
   services: [
     { id: 101, name: "Telegram Premium", cur: "1–12 oy", curKey: "months", from: 55000, packs: 3, emoji: "💎", img: "img/premium.jpg?v=2", bg: "linear-gradient(150deg,#c7b2ff,#7c3aed 55%,#2a0f63)" },
     { id: 102, name: "Telegram Stars", cur: "Stars", from: 9000, packs: 6, emoji: "🌟", img: "img/stars.jpg?v=1", bg: "linear-gradient(150deg,#fff0a8,#f5a70b 55%,#7a3b0c)" },
+    { id: 104, name: "Telegram Gifts", cur: "Sovg'alar", curKey: "gifts", emoji: "🎁", bg: "linear-gradient(150deg,#ffc2e2,#e0457b 50%,#5b1a6b)" },
     { id: 103, name: "Steam", cur: "Hamyon", curKey: "steamw", from: 30000, packs: 4, emoji: "🎮", img: "img/steam.jpg?v=1", bg: "linear-gradient(150deg,#8ec5ff,#1e4bb8 55%,#0a1638)" },
   ],
 };
@@ -262,6 +263,14 @@ seg.querySelectorAll(".seg-btn").forEach((b) => {
     render(b.dataset.tab);
   };
 });
+
+// «Sovg'alar» tugmasi — Xizmatlar bo'limini ochib, Telegram Gifts kartasini ko'rsatadi
+document.getElementById("qGifts").onclick = () => {
+  haptic();
+  seg.querySelector('[data-tab="services"]').click();
+  const card = grid.querySelector('[data-id="104"]');
+  card?.scrollIntoView({ behavior: "smooth", block: "center" });
+};
 
 // Kartani bosganda hozircha hech narsa ochilmaydi — keyingi bosqichda paketlar sahifasi ulanadi
 grid.addEventListener("click", (e) => {
