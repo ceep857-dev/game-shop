@@ -201,7 +201,59 @@ document.getElementById("btnTheme").onclick = () => {
   ];
   document.getElementById("ornaments").innerHTML = defs + list.map(([side, x, len, size, col, dur], i) =>
     `<div class="orn" style="${side}:${x}px;--len:${len}px;--size:${size}px;--dur:${dur}s;--amp:${Math.min(7, 560 / (len + size)).toFixed(1)}deg;animation-delay:${-i * 1.1}s">
-      <i class="orn-str"></i>${ball(i, ...col)}</div>`).join("");
+      <div class="orn-in" data-len="${len + size}"><i class="orn-str"></i>${ball(i, ...col)}</div></div>`).join("");
+})();
+
+// ================== Telefon silkitilsa o'yinchoqlar tebranadi ==================
+// Har bir o'yinchoq — mayatnik: telefon keskin siljisa turtki oladi, keyin asta to'xtaydi.
+(function shakeOrnaments() {
+  const items = [...document.querySelectorAll(".orn-in")].map((el) => {
+    const L = +el.dataset.len;
+    return { el, a: 0, v: 0, k: 2600 / L, max: Math.min(0.55, 150 / L) }; // k — qattiqlik, max — eng katta burchak (rad)
+  });
+  if (!items.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let running = false, last = 0;
+  function frame(t) {
+    const dt = Math.min(0.033, (t - last) / 1000 || 0.016);
+    last = t;
+    let energy = 0;
+    for (const o of items) {
+      o.v += (-o.k * o.a - 1.6 * o.v) * dt; // qaytaruvchi kuch + so'nish
+      o.a += o.v * dt;
+      if (Math.abs(o.a) > o.max) { o.a = Math.sign(o.a) * o.max; o.v *= -0.4; } // ekrandan chiqib ketmasin
+      o.el.style.transform = `rotate(${(o.a * 57.3).toFixed(2)}deg)`;
+      energy += Math.abs(o.a) + Math.abs(o.v);
+    }
+    if (energy > 0.002) requestAnimationFrame(frame);
+    else { running = false; items.forEach((o) => { o.a = o.v = 0; o.el.style.transform = ""; }); }
+  }
+  function push(ax) { // ax — yon tomonga tezlanish (m/s²)
+    if (Math.abs(ax) < 1.5) return; // qo'l titrashini hisobga olmaymiz
+    for (const o of items) o.v += Math.max(-4, Math.min(4, ax * 0.09 * (1 + o.k / 30)));
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+  }
+  // Tezlanishdan og'irlik kuchini ajratib olish (sekin o'zgaradigan qismini ayiramiz)
+  let base = null;
+  function raw(x) {
+    base = base === null ? x : base * 0.85 + x * 0.15;
+    push(x - base);
+  }
+  let viaTg = false;
+  const acc = tg?.Accelerometer;
+  if (acc && tg.isVersionAtLeast?.("8.0")) {
+    try {
+      tg.onEvent("accelerometerChanged", () => raw(acc.x));
+      tg.onEvent("accelerometerFailed", () => { viaTg = false; });
+      acc.start({ refresh_rate: 60 });
+      viaTg = true;
+    } catch { viaTg = false; }
+  }
+  // Telegram datchigi bo'lmasa — brauzerning o'z datchigi (Android)
+  window.addEventListener("devicemotion", (e) => {
+    if (viaTg) return;
+    if (e.acceleration && e.acceleration.x != null) push(e.acceleration.x);
+    else if (e.accelerationIncludingGravity?.x != null) raw(e.accelerationIncludingGravity.x);
+  });
 })();
 
 // ================== Muz karta: barmoq bilan 3D qiyshayish ==================
