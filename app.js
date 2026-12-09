@@ -594,7 +594,7 @@ function renderPP() {
   ppEl("ppGrid").innerHTML = items.length ? items.map((it, i) => `
     <button class="pk${pp.sel === i ? " on" : ""}" data-i="${i}" style="animation-delay:${i * 40}ms">
       ${coins(it.n, g.cur)}
-      <span class="pk-txt"><b>${it.t}</b><small>${fmt(it.p)} <em>${T("sum")}</em></small></span>
+      <span class="pk-txt"><b${it.t.length > 9 ? ' class="long"' : ""}>${it.t}</b><small>${fmt(it.p)} <em>${T("sum")}</em></small></span>
     </button>`).join("") : `<div class="empty">${T("soonPk")}</div>`;
   updateBuy();
 }
