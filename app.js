@@ -545,7 +545,6 @@ const PACKS = {
       { t: "Elite Pass Plus LV1-100", p: 334000, n: 4 }, { t: "Prime Plus (6 Months)", p: 676000, n: 4 },
       { t: "Prime Plus (12 Months)", p: 1365000, n: 4 },
     ] },
-    { tab: "tabPromo", items: [] },
   ],
 };
 let BALANCE = 0;
