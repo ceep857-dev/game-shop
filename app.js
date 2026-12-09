@@ -535,7 +535,16 @@ const PACKS = {
       { t: "1920 UC", p: 311000, n: 4 }, { t: "3850 UC", p: 560000, n: 4 },
       { t: "5170 UC", p: 786000, n: 4 }, { t: "8100 UC", p: 1120000, n: 4 },
     ] },
-    { tab: "tabBundles", items: [] },
+    { tab: "tabBundles", items: [
+      { t: "Prime (1 Month)", p: 13000, n: 1 }, { t: "First Purchase Pack", p: 13000, n: 1 },
+      { t: "Weekly Deal Pack 1", p: 13000, n: 1 }, { t: "Weekly Deal Pack 2", p: 34000, n: 2 },
+      { t: "Weekly Mythic Emblem Pack", p: 34000, n: 2 }, { t: "Firearm Materials Pack", p: 35000, n: 2 },
+      { t: "Mythic Emblem Pack", p: 58000, n: 2 }, { t: "Elite Pass LV1-50", p: 69000, n: 2 },
+      { t: "Prime (6 Months)", p: 69000, n: 2 }, { t: "Prime Plus (1 Month)", p: 115000, n: 3 },
+      { t: "Prime (12 Months)", p: 138000, n: 3 }, { t: "Elite Pass LV1-100", p: 139000, n: 3 },
+      { t: "Elite Pass Plus LV1-100", p: 334000, n: 4 }, { t: "Prime Plus (6 Months)", p: 676000, n: 4 },
+      { t: "Prime Plus (12 Months)", p: 1365000, n: 4 },
+    ] },
     { tab: "tabPromo", items: [] },
   ],
 };
