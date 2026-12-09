@@ -527,9 +527,13 @@ document.getElementById("viewProf").addEventListener("click", (e) => {
 const PACKS = {
   1: [ // PUBG Mobile
     { tab: "tabFast", items: [
-      { t: "60 UC", p: 12000, n: 1 }, { t: "325 UC", p: 60500, n: 1 },
-      { t: "660 UC", p: 121500, n: 2 }, { t: "1800 UC", p: 283500, n: 3 },
-      { t: "3850 UC", p: 567000, n: 4 }, { t: "8100 UC", p: 1134500, n: 4 },
+      { t: "60 UC", p: 13000, n: 1 }, { t: "180 UC", p: 39000, n: 1 },
+      { t: "325 UC", p: 58000, n: 1 }, { t: "355 UC", p: 65000, n: 2 },
+      { t: "385 UC", p: 70000, n: 2 }, { t: "660 UC", p: 113000, n: 2 },
+      { t: "720 UC", p: 125000, n: 2 }, { t: "985 UC", p: 170000, n: 3 },
+      { t: "1320 UC", p: 226000, n: 3 }, { t: "1800 UC", p: 285000, n: 3 },
+      { t: "1920 UC", p: 311000, n: 4 }, { t: "3850 UC", p: 560000, n: 4 },
+      { t: "5170 UC", p: 786000, n: 4 }, { t: "8100 UC", p: 1120000, n: 4 },
     ] },
     { tab: "tabBundles", items: [] },
     { tab: "tabPromo", items: [] },
